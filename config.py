@@ -20,6 +20,7 @@ ADMIN_IDS = [int(x) for x in os.environ.get("ADMIN_IDS", "8552229424 , 712799610
 ENGLISH_DAILY_ADMIN_IDS = [
     int(x) for x in os.environ.get("ENGLISH_DAILY_ADMIN_IDS", "").split(",") if x.strip().isdigit()
 ]
+ENGLISH_DAILY_PREVIEW_URL = os.environ.get("ENGLISH_DAILY_PREVIEW_URL", "").strip()
 
 # Ссылка на форму/лендинг с ценами. Если пусто — бот покажет цены текстом из texts.py.
 PRICES_URL = os.environ.get("PRICES_URL", "https://theteachers.ru/payment")

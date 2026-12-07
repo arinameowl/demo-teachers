@@ -15,6 +15,13 @@ MANAGER_CHAT_ID = os.environ.get("MANAGER_CHAT_ID")
 # Узнать свой id можно через @userinfobot. Без этой переменной /stats никому не ответит.
 ADMIN_IDS = [int(x) for x in os.environ.get("ADMIN_IDS", "8552229424 , 712799610").split(",") if x.strip().isdigit()]
 
+# Private allowlist for the English Daily preview (Telegram user IDs, comma-separated).
+# Keep this separate from ADMIN_IDS: preview access is not bot administration.
+ENGLISH_DAILY_ADMIN_IDS = [
+    int(x) for x in os.environ.get("ENGLISH_DAILY_ADMIN_IDS", "").split(",") if x.strip().isdigit()
+]
+ENGLISH_DAILY_PREVIEW_URL = os.environ.get("ENGLISH_DAILY_PREVIEW_URL", "").strip()
+
 # Ссылка на форму/лендинг с ценами. Если пусто — бот покажет цены текстом из texts.py.
 PRICES_URL = os.environ.get("PRICES_URL", "https://theteachers.ru/payment")
 

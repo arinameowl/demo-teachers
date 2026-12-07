@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F1EB">
+  <title>English Daily — private preview</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { color-scheme: light; --cream: #F5F1EB; --burgundy: #7A1E2C; --ink: #252321; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 32px 22px;
+      background: var(--cream); color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      display: grid; place-items: center;
+    }
+    main { width: min(100%, 520px); text-align: center; }
+    .eyebrow { color: var(--burgundy); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 16px 0 10px; color: var(--burgundy); font: 500 clamp(38px, 9vw, 58px)/1.02 Georgia, serif; }
+    p { margin: 0 auto; max-width: 360px; font-size: 15px; line-height: 1.65; }
+    .status { margin: 30px auto 0; padding: 16px 18px; border: 1px solid rgba(122,30,44,.18); border-radius: 14px; background: rgba(255,255,255,.55); }
+    .status strong { display: block; margin-bottom: 5px; color: var(--burgundy); font-size: 13px; }
+    .status span { font-size: 13px; line-height: 1.5; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Private staging environment</div>
+    <h1>English Daily</h1>
+    <p id="message">Проверяем доступ через Telegram…</p>
+    <section class="status" id="authorized" hidden aria-live="polite">
+      <strong>Доступ разрешен</strong>
+      <span>Закрытая тестовая оболочка готова. Учебная программа и интерактивные уроки будут подключены на следующем этапе.</span>
+    </section>
+  </main>
+  <script>
+    (async function () {
+      const message = document.getElementById("message");
+      const authorized = document.getElementById("authorized");
+      const webApp = window.Telegram && window.Telegram.WebApp;
+      if (!webApp || !webApp.initData) {
+        message.textContent = "Откройте эту страницу внутри Telegram Mini App, чтобы подтвердить аккаунт.";
+        return;
+      }
+      webApp.ready();
+      webApp.expand();
+      try {
+        const response = await fetch("/api/english-daily/access", {
+          headers: { "Authorization": "tma " + webApp.initData },
+          cache: "no-store"
+        });
+        if (!response.ok) {
+          message.textContent = response.status === 401
+            ? "Не удалось подтвердить сессию Telegram. Закройте и снова откройте Mini App."
+            : "Доступ запрещен.";
+          return;
+        }
+        const result = await response.json();
+        if (!result.enabled) {
+          message.textContent = "У этого Telegram-аккаунта нет доступа к закрытому preview.";
+          return;
+        }
+        message.textContent = "Сессия Telegram подтверждена.";
+        authorized.hidden = false;
+      } catch (_) {
+        message.textContent = "Не удалось проверить доступ. Попробуйте открыть страницу еще раз.";
+      }
+    })();
+  </script>
+</body>
+</html>

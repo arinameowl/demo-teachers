@@ -99,6 +99,21 @@ async def authorized_user(authorization: str | None = Header(default=None)) -> d
 
 
 
+def require_english_daily_admin(user: dict = Depends(authorized_user)) -> dict:
+    """Restrict private English Daily preview APIs to the configured Telegram allowlist."""
+    if user["id"] not in config.ENGLISH_DAILY_ADMIN_IDS:
+        # Return 404 rather than disclose the existence of a private preview endpoint.
+        raise HTTPException(status_code=404, detail="Not found")
+    return user
+
+
+@app.get("/api/english-daily/access")
+async def english_daily_access(user: dict = Depends(authorized_user)):
+    """Tell the frontend whether this Telegram account can see the private preview."""
+    return {"enabled": user["id"] in config.ENGLISH_DAILY_ADMIN_IDS}
+
+
+
 def _task_url(value: str) -> str:
     match = re.search(r"https?://\S+", value or "")
     return match.group(0).rstrip(".,)") if match else ""
@@ -195,6 +210,15 @@ async def health():
         log.exception("Readiness check failed: database unavailable")
         raise HTTPException(status_code=503, detail="Database unavailable")
     return {"status": "ok", "database": "ok"}
+
+
+@app.get("/english-daily-preview")
+async def english_daily_preview_page():
+    """Serve an empty shell; all preview content and APIs remain server-side gated."""
+    return FileResponse(
+        APP_DIR / "english-daily-preview.html",
+        headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"},
+    )
 
 
 @app.get("/api/app/bootstrap")

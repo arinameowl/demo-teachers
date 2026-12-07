@@ -8,7 +8,7 @@ import uvicorn
 
 import config
 import database as db
-from handlers import onboarding, materials, funnel, admin, broadcast, fallback
+from handlers import onboarding, materials, funnel, admin, broadcast, fallback, english_daily_preview
 from scheduler import start_scheduler
 
 logging.basicConfig(level=logging.INFO)
@@ -42,6 +42,7 @@ dp.callback_query.outer_middleware(ActivityMiddleware())
 # admin — служебный /stats, не пересекается с остальными по командам.
 dp.include_router(onboarding.router)
 dp.include_router(materials.router)
+dp.include_router(english_daily_preview.router)
 dp.include_router(funnel.router)
 dp.include_router(admin.router)
 dp.include_router(broadcast.router)

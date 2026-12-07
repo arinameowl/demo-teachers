@@ -22,23 +22,52 @@
     .status { margin: 30px auto 0; padding: 16px 18px; border: 1px solid rgba(122,30,44,.18); border-radius: 14px; background: rgba(255,255,255,.55); }
     .status strong { display: block; margin-bottom: 5px; color: var(--burgundy); font-size: 13px; }
     .status span { font-size: 13px; line-height: 1.5; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <main>
     <div class="eyebrow">Private staging environment</div>
     <h1>English Daily</h1>
-    <p>Закрытая тестовая среда курса. Доступ подтвержден через Telegram.</p>
-    <section class="status" aria-live="polite">
+    <p id="message">Проверяем доступ через Telegram…</p>
+    <section class="status" id="authorized" hidden aria-live="polite">
       <strong>Доступ разрешен</strong>
-      <span>Тестовая оболочка развернута. Учебная программа и интерактивные уроки будут подключены на следующем этапе.</span>
+      <span>Закрытая тестовая оболочка готова. Учебная программа и интерактивные уроки будут подключены на следующем этапе.</span>
     </section>
   </main>
   <script>
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.ready();
-      window.Telegram.WebApp.expand();
-    }
+    (async function () {
+      const message = document.getElementById("message");
+      const authorized = document.getElementById("authorized");
+      const webApp = window.Telegram && window.Telegram.WebApp;
+      if (!webApp || !webApp.initData) {
+        message.textContent = "Откройте эту страницу внутри Telegram Mini App, чтобы подтвердить аккаунт.";
+        return;
+      }
+      webApp.ready();
+      webApp.expand();
+      try {
+        const response = await fetch("/api/english-daily/access", {
+          headers: { "Authorization": "tma " + webApp.initData },
+          cache: "no-store"
+        });
+        if (!response.ok) {
+          message.textContent = response.status === 401
+            ? "Не удалось подтвердить сессию Telegram. Закройте и снова откройте Mini App."
+            : "Доступ запрещен.";
+          return;
+        }
+        const result = await response.json();
+        if (!result.enabled) {
+          message.textContent = "У этого Telegram-аккаунта нет доступа к закрытому preview.";
+          return;
+        }
+        message.textContent = "Сессия Telegram подтверждена.";
+        authorized.hidden = false;
+      } catch (_) {
+        message.textContent = "Не удалось проверить доступ. Попробуйте открыть страницу еще раз.";
+      }
+    })();
   </script>
 </body>
 </html>

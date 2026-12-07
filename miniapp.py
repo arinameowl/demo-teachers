@@ -213,8 +213,8 @@ async def health():
 
 
 @app.get("/english-daily-preview")
-async def english_daily_preview_page(user: dict = Depends(require_english_daily_admin)):
-    """Serve the private preview shell only to the configured Telegram account."""
+async def english_daily_preview_page():
+    """Serve an empty shell; all preview content and APIs remain server-side gated."""
     return FileResponse(
         APP_DIR / "english-daily-preview.html",
         headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"},

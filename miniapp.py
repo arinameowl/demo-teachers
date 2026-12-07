@@ -212,6 +212,15 @@ async def health():
     return {"status": "ok", "database": "ok"}
 
 
+@app.get("/english-daily-preview")
+async def english_daily_preview_page(user: dict = Depends(require_english_daily_admin)):
+    """Serve the private preview shell only to the configured Telegram account."""
+    return FileResponse(
+        APP_DIR / "english-daily-preview.html",
+        headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"},
+    )
+
+
 @app.get("/api/app/bootstrap")
 async def bootstrap(user: dict = Depends(authorized_user)):
     async with aiosqlite.connect(config.DB_PATH) as conn:

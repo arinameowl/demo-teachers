@@ -2019,7 +2019,8 @@
             "explanation": "В предложении every day указывает на привычку. С my brother (he) используется форма goes."
           }
         ],
-        "note": "В исходном материале приведен только 1 вопрос из заявленных 5. Остальные вопросы не добавлялись. Это диагностическая мини-проверка и она не блокирует переход к следующему уроку."
+        "note": "В исходном материале приведен только 1 вопрос из заявленных 5. Остальные вопросы не добавлялись. Это диагностическая мини-проверка и она не блокирует переход к следующему уроку.",
+        "type": "choice"
       },
       "summaryHtml": "<h3>WEEK 1 COMPLETE ·</h3><p><strong>Well done! Your first week is complete.</strong></p><p>You've reviewed the basics and practised using English in everyday situations.</p><p>Now you can:</p><ul><li>Talk about your daily routine.</li><li>Describe what is happening right now.</li><li>Use Present Simple and Present Continuous.</li><li>Describe your home and rooms.</li><li>Talk about where things are.</li></ul><p><strong>Your first week is behind you. Keep going!</strong></p>",
       "resources": [],

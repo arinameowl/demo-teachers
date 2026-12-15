@@ -237,10 +237,14 @@
           return '<label class="option"><input type="radio" name="' + esc(exercise.id) + '-' + qIndex + '" value="' + optionIndex + '"><span>' + esc(option) + '</span></label>';
         }).join('') + '</div>';
       } else if (exercise.type === 'matching') {
-        control = '<select class="answer-select" data-answer-index="' + qIndex + '"><option value="">Выберите соответствие</option>' +
+        control = '<select class="answer-select" data-answer-index="' + qIndex + '" data-matching="true"><option value="">Выберите соответствие</option>' +
           exercise.options.map(function (option, optionIndex) {
             return '<option value="' + optionIndex + '">' + esc(option) + '</option>';
           }).join('') + '</select>';
+      } else if (exercise.type === 'fill' && Array.isArray(item.options)) {
+        control = '<select class="answer-select" data-answer-index="' + qIndex + '"><option value="">Выберите ответ</option>' +
+          item.options.map(function (option) { return '<option value="' + esc(option) + '">' + esc(option) + '</option>'; }).join('') +
+          '</select>';
       } else {
         control = '<input class="answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer-index="' + qIndex + '" placeholder="Введите ответ">';
       }
@@ -277,6 +281,9 @@
         const select = root.querySelector('#' + exercise.id + ' select[data-answer-index="' + index + '"]');
         return select && select.value !== '' ? Number(select.value) : null;
       }
+      const item = exercise.items[index];
+      const select = root.querySelector('#' + exercise.id + ' select[data-answer-index="' + index + '"]');
+      if (select) return select.value;
       const input = root.querySelector('#' + exercise.id + ' input[data-answer-index="' + index + '"]');
       return input ? input.value.trim() : '';
     });
@@ -384,6 +391,19 @@
     document.getElementById('back-to-days-bottom').addEventListener('click', goDashboard);
     root.querySelectorAll('[data-submit-ex]').forEach(function (button) {
       button.addEventListener('click', function () { submitExercise(button.dataset.submitEx, button); });
+    });
+    root.querySelectorAll('.exercise-card select[data-answer-index]').forEach(function (select) {
+      if (!select.closest('.exercise-card').querySelector('[data-matching]')) return;
+      select.addEventListener('change', function () {
+        const card = select.closest('.exercise-card');
+        const selects = Array.from(card.querySelectorAll('select[data-answer-index]'));
+        const chosen = new Set(selects.map(function (item) { return item.value; }).filter(Boolean));
+        selects.forEach(function (item) {
+          Array.from(item.options).forEach(function (option) {
+            option.disabled = option.value !== '' && chosen.has(option.value) && item.value !== option.value;
+          });
+        });
+      });
     });
     const checkButton = document.getElementById('weekly-check-submit');
     if (checkButton) checkButton.addEventListener('click', function () { submitWeeklyCheck(checkButton); });

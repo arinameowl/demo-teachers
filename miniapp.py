@@ -11,7 +11,6 @@ from pathlib import Path
 from functools import lru_cache
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import parse_qsl
-from zipfile import BadZipFile, ZipFile
 
 import aiosqlite
 from fastapi import FastAPI, Header, HTTPException, Depends
@@ -436,131 +435,17 @@ async def english_daily_submit(
 
 @app.get("/english-daily-assets/{asset_name}")
 async def english_daily_asset(asset_name: str):
-    """Serve the optimized lesson images; the actual course content stays behind owner auth."""
+    """Serve the optimized lesson images without exposing private lesson answers."""
     if not re.fullmatch(r"[a-z0-9-]+\.webp", asset_name):
         raise HTTPException(status_code=404, detail="Image not found")
-    for archive_name in (
-        "english_daily_assets_01.zip",
-        "english_daily_assets_02.zip",
-        "english_daily_assets_03.zip",
-        "english_daily_assets_04.zip",
-        "english_daily_assets_05.zip",
-        "english_daily_assets_06.zip",
-    ):
-        archive_path = BASE_DIR / "data" / archive_name
-        if not archive_path.is_file():
-            continue
-        try:
-            with ZipFile(archive_path) as archive:
-                if asset_name in archive.namelist():
-                    return Response(
-                        content=archive.read(asset_name),
-                        media_type="image/webp",
-                        headers={"Cache-Control": "public, max-age=86400"},
-                    )
-        except (BadZipFile, OSError):
-            log.exception("English Daily image archive could not be read: %s", archive_name)
-    raise HTTPException(status_code=404, detail="Image not found")
-
-
-
-def _task_url(value: str) -> str:
-    match = re.search(r"https?://\S+", value or "")
-    return match.group(0).rstrip(".,)") if match else ""
-
-
-def _embed_url(value: str) -> str:
-    """Return an embeddable player URL only for known YouTube/Vimeo links."""
-    value = value or ""
-    yt = re.search(r"(?:youtu\.be/|youtube\.com/watch\?v=)([A-Za-z0-9_-]{6,})", value)
-    if yt:
-        return f"https://www.youtube-nocookie.com/embed/{yt.group(1)}?playsinline=1&rel=0"
-    vm = re.search(r"vimeo\.com/(?:video/)?(\d+)", value)
-    if vm:
-        return f"https://player.vimeo.com/video/{vm.group(1)}?title=0&byline=0&portrait=0"
-    return ""
-
-
-def _load_exercise_bank() -> dict:
-    path = BASE_DIR / "data" / "learning_exercises.json"
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-
-
-def _exercise_key(level: str, material_id: str) -> str:
-    return f"en_{level}_{material_id}"
-
-def _load_book_exercises(level: str) -> dict:
-    if level not in {"A1", "A2", "B1"}:
-        return {}
-    path = DATA_DIR / f"book_{level.lower()}_exercises.json"
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        log.exception("Не удалось загрузить интерактивные упражнения к книге %s", level)
-        return {}
-
-
-def _material_cards(level: str | None) -> list[dict]:
-    if level not in {"A1", "A2", "B1"}:
-        return []
-    try:
-        data = json.loads(Path(config.MATERIALS_PATH).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return []
-    source = data.get(level, {})
-    cards = []
-    podcast = source.get("podcast", {})
-    if podcast:
-        media_url = podcast.get("file_url", "")
-        cards.append({"id": "podcast", "type": "audio", "title": podcast.get("title", "Подкаст"),
-                      "description": podcast.get("text", ""), "media_url": media_url,
-                      "embed_url": _embed_url(media_url),
-                      "has_exercises": bool(_load_exercise_bank().get(_exercise_key(level, "podcast"))), "available": True})
-    series = source.get("series", {})
-    episode = series.get("episode", {})
-    if episode:
-        media_url = episode.get("file_url", "")
-        cards.append({"id": "series", "type": "video", "title": f"{series.get('show', 'Сериал')} — {episode.get('title', '')}",
-                      "description": episode.get("about", ""), "media_url": media_url,
-                      "embed_url": _embed_url(media_url),
-                      "has_exercises": bool(_load_exercise_bank().get(_exercise_key(level, "series"))), "available": True})
-    return cards
-
-
-@app.get("/")
-async def index():
-    # The Mini App is updated alongside API code; prevent clients/proxies from
-    # keeping an older HTML shell after a deployment.
+    path = BASE_DIR / "data" / "english_daily_assets" / asset_name
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Image not found")
     return FileResponse(
-        APP_DIR / "index.html",
-        headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"},
+        path,
+        media_type="image/webp",
+        headers={"Cache-Control": "public, max-age=86400"},
     )
-
-
-@app.get("/health")
-async def health():
-    """Readiness probe: report healthy only when the persistent DB is reachable."""
-    try:
-        async with aiosqlite.connect(config.DB_PATH, timeout=3) as conn:
-            cur = await conn.execute("SELECT 1")
-            await cur.fetchone()
-            cur = await conn.execute(
-                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' "
-                "AND name IN ('users', 'funnel_events', 'learning_progress')"
-            )
-            required_tables = (await cur.fetchone())[0]
-        if required_tables != 3:
-            raise HTTPException(status_code=503, detail="Database schema is not ready")
-    except HTTPException:
-        raise
-    except Exception:
-        log.exception("Readiness check failed: database unavailable")
-        raise HTTPException(status_code=503, detail="Database unavailable")
-    return {"status": "ok", "database": "ok"}
-
 
 @app.get("/english-daily-preview")
 async def english_daily_preview_page():

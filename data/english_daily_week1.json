@@ -360,7 +360,8 @@
               ],
               "explanation": "I can speak — can выражает способность. Cans не существует в этой конструкции; am can грамматически неверно."
             }
-          ]
+          ],
+          "passage": "Hello! My name is Emma.\n\nI ___ 24 years old and I ___ in London.\n\nI ___ a student and I also ___ part-time.\n\nI usually ___ up at 7 a.m. and ___ breakfast at home.\n\nIn my free time, I ___ reading books.\n\nI ___ speak English and a little Spanish."
         }
       ],
       "summaryHtml": "<h3>Great start!</h3><p>Today, you have:</p><ul><li>Practised introducing yourself.</li><li>Refreshed Present Simple.</li><li>Reviewed basic questions and answers.</li><li>Checked your English skills.</li></ul><p>You don't need perfect English to make progress. Small steps every day make a difference.</p><p><strong>See you in the next lesson!</strong></p>",
@@ -704,7 +705,7 @@
         {
           "id": "ex-3",
           "title": "Complete the Sentences",
-          "instruction": "Complete the sentences with the correct form of the verbs in brackets. Заполните пропуски, используя правильную форму глагола в Present Continuous. Для вопроса с двумя пропусками вводите обе формы через /.",
+          "instruction": "Complete the sentences with the correct form of the verbs in brackets. Заполните пропуски, используя правильную форму глагола в Present Continuous. Для вопроса с двумя пропусками вводите обе формы через /. Для вопроса в задании 4 введите две формы через /: Is / reading.",
           "type": "fill",
           "items": [
             {
@@ -735,7 +736,9 @@
               "prompt": "___ she ___ (read) a book?",
               "answer": "Is / reading",
               "accepted": [
-                "Is she reading"
+                "Is / reading",
+                "Is she reading",
+                "is reading"
               ],
               "explanation": "В вопросе is ставится перед she. После подлежащего используется reading."
             },
@@ -751,6 +754,7 @@
               "prompt": "He ___ (not / watch) TV.",
               "answer": "is not watching",
               "accepted": [
+                "is not watching",
                 "isn't watching"
               ],
               "explanation": "С he используется is, отрицание образуется через not."

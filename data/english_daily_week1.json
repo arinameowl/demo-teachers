@@ -995,7 +995,7 @@
         {
           "id": "ex-3",
           "title": "Complete the conversation",
-          "instruction": "Complete the dialogue using the correct form of the verbs.",
+          "instruction": "Complete the dialogue using the correct form of the verbs. Для заданий с двумя пропусками введите обе формы через /, например: Do / wake up.",
           "type": "fill",
           "items": [
             {

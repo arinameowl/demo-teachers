@@ -434,25 +434,47 @@ async def english_daily_submit(
     }
 
 
+ENGLISH_DAILY_ASSET_FILES = {
+    "day1-alex.webp": "image.png",
+    "day1-present-simple.webp": "Настоящее простое время_ правила.png",
+    "day2-frequency.webp": "Инфографика о наречиях частотнос.png",
+    "day2-routine.webp": "Present Simple_ Ежедневная рутин.png",
+    "day3-present-continuous.webp": "Инфографика_ Present Continuous.png",
+    "day4-questions.webp": "lesson4_questions_and_negatives.png",
+    "day4-tenses.webp": "Present Simple и Present Continu.png",
+    "day5-demonstratives.webp": "Указательные местоимения_ This_ .png",
+    "day5-there-is-are.webp": "Инфографика_ There is и There ar.png",
+    "day6-prepositions.webp": "Инфографика_ предлоги места на а.png",
+    "day7-review.webp": "Грамматический обзор недели.png",
+}
+
+
 @app.get("/english-daily-assets/{asset_name}")
 async def english_daily_asset(asset_name: str):
-    """Serve the optimized lesson artwork from the bundled WebP archive."""
-    if not re.fullmatch(r"[a-z0-9-]+\.webp", asset_name):
+    """Serve the original lesson illustrations from the uploaded source archive."""
+    source_filename = ENGLISH_DAILY_ASSET_FILES.get(asset_name)
+    if source_filename is None:
         raise HTTPException(status_code=404, detail="Image not found")
-    archive_path = BASE_DIR / "data" / "english_daily_assets.zip"
+    archive_path = DATA_DIR / "english_daily_source.zip"
     if not archive_path.is_file():
         raise HTTPException(status_code=404, detail="Image not found")
     try:
         with ZipFile(archive_path) as archive:
-            image_bytes = archive.read(asset_name)
+            member = next(
+                (name for name in archive.namelist() if name.rsplit("/", 1)[-1] == source_filename),
+                None,
+            )
+            if member is None:
+                raise KeyError(source_filename)
+            image_bytes = archive.read(member)
     except KeyError:
         raise HTTPException(status_code=404, detail="Image not found")
     except (BadZipFile, OSError):
-        log.exception("English Daily image bundle could not be read")
+        log.exception("English Daily source archive could not be read")
         raise HTTPException(status_code=503, detail="Иллюстрации временно недоступны")
     return Response(
         content=image_bytes,
-        media_type="image/webp",
+        media_type="image/png",
         headers={"Cache-Control": "public, max-age=86400"},
     )
 

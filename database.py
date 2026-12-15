@@ -98,6 +98,46 @@ async def init_db() -> None:
         );
         CREATE INDEX IF NOT EXISTS idx_learning_progress_user ON learning_progress(user_id, language);
         """)
+        await db.executescript("""
+        CREATE TABLE IF NOT EXISTS english_daily_enrollments (
+            user_id INTEGER PRIMARY KEY,
+            enrolled_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS english_daily_lesson_progress (
+            user_id INTEGER NOT NULL,
+            lesson_id TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'started' CHECK(status IN ('started', 'completed')),
+            completed_exercises TEXT NOT NULL DEFAULT '[]',
+            best_score REAL NOT NULL DEFAULT 0,
+            last_score REAL NOT NULL DEFAULT 0,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            started_at TEXT,
+            completed_at TEXT,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY (user_id, lesson_id)
+        );
+        CREATE TABLE IF NOT EXISTS english_daily_attempts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            lesson_id TEXT NOT NULL,
+            exercise_id TEXT NOT NULL,
+            score INTEGER NOT NULL,
+            total INTEGER NOT NULL,
+            answers_json TEXT NOT NULL,
+            attempted_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_english_daily_attempts_user
+            ON english_daily_attempts(user_id, attempted_at);
+        CREATE TABLE IF NOT EXISTS english_daily_activity (
+            user_id INTEGER NOT NULL,
+            activity_date TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            PRIMARY KEY (user_id, activity_date)
+        );
+        CREATE INDEX IF NOT EXISTS idx_english_daily_activity_user
+            ON english_daily_activity(user_id, activity_date);
+        """)
         await db.commit()
 
 

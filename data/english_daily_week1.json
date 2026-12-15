@@ -1,0 +1,1995 @@
+{
+  "program": {
+    "id": "back-to-basics-1-7",
+    "title": "Back to Basics",
+    "subtitle": "Фундамент A2",
+    "level": "A2",
+    "days": 7,
+    "description": "Первая неделя English Daily: повседневная жизнь, действия сейчас и описание дома."
+  },
+  "lessons": [
+    {
+      "id": "day-01",
+      "day": 1,
+      "title": "My English Restart",
+      "subtitle": "Знакомство и диагностика · Present Simple",
+      "duration": "15–20 минут",
+      "introHtml": "<p><strong>Let's start again!</strong></p><p>Sometimes you know English, but you don't feel confident when you speak. You forget simple words, make small grammar mistakes or find it difficult to build sentences.</p><p>It's time to change that!</p><p>Welcome to English Daily. Over the next 30 days, you will refresh your English, practise everyday situations and feel more confident using the language.</p><p>Today, let's start with something simple: YOU.</p><p>Are you ready?</p><h3>Present Simple — говорим о себе и повседневной жизни</h3><img class=\"lesson-image\" src=\"/english-daily-assets/day1-present-simple.webp\" alt=\"Правила Present Simple\"><h3>Слова-маркеры</h3><p>Они помогают понять, что речь идет о регулярных действиях.</p><table><thead><tr><th>Английский</th><th>Перевод</th></tr></thead><tbody><tr><td>always</td><td>всегда</td></tr><tr><td>usually</td><td>обычно</td></tr><tr><td>often</td><td>часто</td></tr><tr><td>sometimes</td><td>иногда</td></tr><tr><td>never</td><td>никогда</td></tr><tr><td>every day</td><td>каждый день</td></tr></tbody></table><h3>Типичные ошибки</h3><table><thead><tr><th>Неправильно</th><th>Правильно</th></tr></thead><tbody><tr><td>She work here.</td><td>She works here.</td></tr><tr><td>He don't like coffee.</td><td>He doesn't like coffee.</td></tr><tr><td>Does she works?</td><td>Does she work?</td></tr><tr><td>I am work every day.</td><td>I work every day.</td></tr></tbody></table><p><strong>Главное, что нужно запомнить:</strong> Present Simple помогает рассказывать о своей обычной жизни. Не забывайте окончание -s после he / she / it в утвердительных предложениях.</p>",
+      "exercises": [
+        {
+          "id": "ex-1",
+          "title": "A little reminder",
+          "instruction": "Choose the correct option. Выберите правильный вариант ответа.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "I ___ from Spain.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": 0,
+              "explanation": "Правильно: с местоимением I используется am. Is используется с he, she, it; are — с you, we, they."
+            },
+            {
+              "prompt": "She ___ English every day.",
+              "options": [
+                "study",
+                "studies",
+                "studying"
+              ],
+              "answer": 1,
+              "explanation": "После she в утвердительном Present Simple изменяем форму глагола: study превращается в studies (согласная + y)."
+            },
+            {
+              "prompt": "We ___ have a car.",
+              "options": [
+                "doesn't",
+                "aren't",
+                "don't"
+              ],
+              "answer": 2,
+              "explanation": "С we используется don't. Doesn't используется с he, she, it; aren't — форма to be."
+            },
+            {
+              "prompt": "___ you speak English?",
+              "options": [
+                "Are",
+                "Do",
+                "Does"
+              ],
+              "answer": 1,
+              "explanation": "Для вопроса в Present Simple с you используется Do. Are относится к конструкциям с to be, Does — к he / she / it."
+            },
+            {
+              "prompt": "He ___ swim very well.",
+              "options": [
+                "can",
+                "cans",
+                "is can"
+              ],
+              "answer": 0,
+              "explanation": "После he используется can без окончания -s. Перед can не нужен глагол to be."
+            },
+            {
+              "prompt": "They ___ two children.",
+              "options": [
+                "has got",
+                "have got",
+                "is got"
+              ],
+              "answer": 1,
+              "explanation": "С they используется have got. Has got используется с he, she, it."
+            }
+          ]
+        },
+        {
+          "id": "ex-2",
+          "title": "Meet Alex",
+          "instruction": "Read the text and choose True or False.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "Alex lives in Germany.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "Berlin is in Germany. Это прямо указано в тексте."
+            },
+            {
+              "prompt": "He works as a teacher.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 1,
+              "explanation": "Alex works as a designer, not a teacher."
+            },
+            {
+              "prompt": "He usually wakes up at 7 a.m.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "В тексте сказано: “I usually wake up at 7 a.m.”"
+            },
+            {
+              "prompt": "He always goes to work by bike.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 1,
+              "explanation": "Он иногда ездит на велосипеде (sometimes), а не всегда (always)."
+            },
+            {
+              "prompt": "He plays tennis twice a week.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "В тексте указано: “I also play tennis twice a week.”"
+            },
+            {
+              "prompt": "He can understand simple conversations in German.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "В тексте сказано, что он понимает простые разговоры на немецком."
+            }
+          ],
+          "passage": "Hi! My name is Alex. I'm 26 years old and I live in Berlin. I work as a designer in a small company. I usually wake up at 7 a.m. and have breakfast at home. I love coffee and sometimes go to work by bike. In my free time, I enjoy reading books and watching films. I also play tennis twice a week. I don't speak German very well, but I can understand simple conversations.<img class=\"lesson-image\" src=\"/english-daily-assets/day1-alex.webp\" alt=\"Alex at work\">"
+        },
+        {
+          "id": "ex-3",
+          "title": "Fix the mistakes",
+          "instruction": "Choose the correct version of each sentence. В каждом предложении найдите правильный вариант.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "She work in a bank.",
+              "options": [
+                "She work in a bank.",
+                "She works in a bank.",
+                "She working in a bank."
+              ],
+              "answer": 1,
+              "explanation": "После she в утвердительном Present Simple добавляем -s. Working требует вспомогательный глагол и не подходит для Present Simple."
+            },
+            {
+              "prompt": "I doesn't like tea.",
+              "options": [
+                "I doesn't like tea.",
+                "I don't likes tea.",
+                "I don't like tea."
+              ],
+              "answer": 2,
+              "explanation": "С I используется don't. После don't глагол стоит в начальной форме: I + don't + like."
+            },
+            {
+              "prompt": "Does he live in London?",
+              "options": [
+                "Does he live in London?",
+                "Does he lives in London?",
+                "Do he live in London?"
+              ],
+              "answer": 0,
+              "explanation": "После does используется начальная форма глагола без -s. С he используется does, а не do."
+            },
+            {
+              "prompt": "They goes to school every day.",
+              "options": [
+                "They goes to school every day.",
+                "They go to school every day.",
+                "They going to school every day."
+              ],
+              "answer": 1,
+              "explanation": "Окончание -s используется с he, she, it, а не с they. Здесь нужна форма go."
+            },
+            {
+              "prompt": "He don't play football.",
+              "options": [
+                "He don't play football.",
+                "He doesn't plays football.",
+                "He doesn't play football."
+              ],
+              "answer": 2,
+              "explanation": "С he используется doesn't; после doesn't глагол стоит без окончания -s."
+            }
+          ]
+        },
+        {
+          "id": "ex-4",
+          "title": "Ask the right questions",
+          "instruction": "Match the questions with the correct answers. Соедините вопросы с подходящими ответами.",
+          "type": "matching",
+          "options": [
+            "I usually get up at 7.",
+            "I live in Moscow.",
+            "Yes, I do. I love it.",
+            "I'm a university student.",
+            "I read books and watch films."
+          ],
+          "items": [
+            {
+              "prompt": "Where do you live?",
+              "options": null,
+              "answer": 1,
+              "explanation": "Where спрашивает о месте."
+            },
+            {
+              "prompt": "What do you do?",
+              "options": null,
+              "answer": 3,
+              "explanation": "Вопрос о занятии или профессии."
+            },
+            {
+              "prompt": "What time do you get up?",
+              "options": null,
+              "answer": 0,
+              "explanation": "What time спрашивает о времени."
+            },
+            {
+              "prompt": "Do you like travelling?",
+              "options": null,
+              "answer": 2,
+              "explanation": "Вопрос с Do предполагает ответ Yes / No."
+            },
+            {
+              "prompt": "What do you do in your free time?",
+              "options": null,
+              "answer": 4,
+              "explanation": "Вопрос о свободном времени требует рассказать о занятиях."
+            }
+          ]
+        },
+        {
+          "id": "ex-5",
+          "title": "Complete your introduction",
+          "instruction": "Complete the introduction with the correct words. Дополните рассказ подходящими словами.",
+          "type": "fill",
+          "items": [
+            {
+              "prompt": "I ___ 24 years old.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": "am",
+              "accepted": [
+                "am"
+              ],
+              "explanation": "I am — правильная форма to be с I. Is используется с he / she / it, are — с you / we / they."
+            },
+            {
+              "prompt": "I ___ in London.",
+              "options": [
+                "live",
+                "lives",
+                "living"
+              ],
+              "answer": "live",
+              "accepted": [
+                "live"
+              ],
+              "explanation": "I live — обычная форма Present Simple. Lives требует he / she / it; living не подходит без вспомогательного глагола."
+            },
+            {
+              "prompt": "I ___ a student.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": "am",
+              "accepted": [
+                "am"
+              ],
+              "explanation": "I am a student — статус выражается через to be. Is и are не согласуются с I."
+            },
+            {
+              "prompt": "I also ___ part-time.",
+              "options": [
+                "work",
+                "works",
+                "working"
+              ],
+              "answer": "work",
+              "accepted": [
+                "work"
+              ],
+              "explanation": "I work — Present Simple для регулярной работы. Works требует he / she / it; working здесь не подходит."
+            },
+            {
+              "prompt": "I usually ___ up at 7 a.m.",
+              "options": [
+                "get",
+                "gets",
+                "getting"
+              ],
+              "answer": "get",
+              "accepted": [
+                "get"
+              ],
+              "explanation": "I get up — правильная форма фразового глагола. Gets требует he / she / it; getting не подходит в этой конструкции."
+            },
+            {
+              "prompt": "I ___ breakfast at home.",
+              "options": [
+                "have",
+                "has",
+                "having"
+              ],
+              "answer": "have",
+              "accepted": [
+                "have"
+              ],
+              "explanation": "I have breakfast — устойчивое выражение. Has используется с he / she / it; having здесь не подходит."
+            },
+            {
+              "prompt": "In my free time, I ___ reading books.",
+              "options": [
+                "enjoy",
+                "enjoys",
+                "enjoying"
+              ],
+              "answer": "enjoy",
+              "accepted": [
+                "enjoy"
+              ],
+              "explanation": "I enjoy reading — после enjoy используется глагол с -ing. Enjoys требует he / she / it; enjoying не подходит после I."
+            },
+            {
+              "prompt": "I ___ speak English and a little Spanish.",
+              "options": [
+                "can",
+                "cans",
+                "am"
+              ],
+              "answer": "can",
+              "accepted": [
+                "can"
+              ],
+              "explanation": "I can speak — can выражает способность. Cans не существует в этой конструкции; am can грамматически неверно."
+            }
+          ],
+          "passage": "Hello! My name is Emma.\n\nI ___ 24 years old and I ___ in London.\n\nI ___ a student and I also ___ part-time.\n\nI usually ___ up at 7 a.m. and ___ breakfast at home.\n\nIn my free time, I ___ reading books.\n\nI ___ speak English and a little Spanish."
+        }
+      ],
+      "summaryHtml": "<h3>Great start!</h3><p>Today, you have:</p><ul><li>Practised introducing yourself.</li><li>Refreshed Present Simple.</li><li>Reviewed basic questions and answers.</li><li>Checked your English skills.</li></ul><p>You don't need perfect English to make progress. Small steps every day make a difference.</p><p><strong>See you in the next lesson!</strong></p>",
+      "resources": [],
+      "challenge": "Расскажите о себе: где вы живете, чем занимаетесь, что обычно делаете в свободное время."
+    },
+    {
+      "id": "day-02",
+      "day": 2,
+      "title": "My Daily Routine",
+      "subtitle": "Present Simple · Повседневные действия и наречия частотности",
+      "duration": "15–20 минут",
+      "introHtml": "<p>Your day is full of small habits. You wake up, have breakfast, go to work or study, meet friends and relax in the evening.</p><p>But how often do you do these things?</p><p>In this lesson, you will learn how to talk about your daily routine and describe your habits in English.</p><p>Let's talk about your everyday life!</p><img class=\"lesson-image\" src=\"/english-daily-assets/day2-routine.webp\" alt=\"Present Simple: daily routine\"><img class=\"lesson-image\" src=\"/english-daily-assets/day2-frequency.webp\" alt=\"Adverbs of frequency\"><h3>Типичные ошибки</h3><table><thead><tr><th>Неправильно</th><th>Правильно</th></tr></thead><tbody><tr><td>I go always to work</td><td>I always go to work</td></tr><tr><td>She always is busy</td><td>She is always busy</td></tr><tr><td>He don't work</td><td>He doesn't work</td></tr><tr><td>She doesn't works</td><td>She doesn't work</td></tr><tr><td>I don't never cook</td><td>I never cook</td></tr></tbody></table><p><strong>Что важно запомнить:</strong> наречия частотности обычно стоят перед обычным глаголом и после am / is / are.</p>",
+      "exercises": [
+        {
+          "id": "ex-1",
+          "title": "Daily Activities",
+          "instruction": "Match the daily activities with their translations. Соедините английские выражения с переводом.",
+          "type": "matching",
+          "options": [
+            "А. Готовить ужин",
+            "Б. Просыпаться",
+            "В. Ложиться спать",
+            "Г. Одеваться",
+            "Д. Завтракать",
+            "Е. Идти на работу"
+          ],
+          "items": [
+            {
+              "prompt": "Wake up",
+              "answer": 1,
+              "explanation": "Wake up — просыпаться, а не вставать с кровати."
+            },
+            {
+              "prompt": "Get dressed",
+              "answer": 3,
+              "explanation": "Get dressed — одеваться."
+            },
+            {
+              "prompt": "Have breakfast",
+              "answer": 4,
+              "explanation": "Have breakfast — завтракать."
+            },
+            {
+              "prompt": "Go to work",
+              "answer": 5,
+              "explanation": "Go to work — идти на работу."
+            },
+            {
+              "prompt": "Cook dinner",
+              "answer": 0,
+              "explanation": "Cook dinner — готовить ужин."
+            },
+            {
+              "prompt": "Go to bed",
+              "answer": 2,
+              "explanation": "Go to bed — ложиться спать."
+            }
+          ]
+        },
+        {
+          "id": "ex-2",
+          "title": "How Often Do You...?",
+          "instruction": "Choose the correct word to complete each sentence. Выберите подходящее наречие частотности.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "I ___ wake up at 7 a.m. I do it every day.",
+              "options": [
+                "never",
+                "always",
+                "sometimes"
+              ],
+              "answer": 1,
+              "explanation": "Every day означает, что действие происходит каждый день. Поэтому подходит always. Never означает «никогда», sometimes — «иногда»."
+            },
+            {
+              "prompt": "She ___ goes to the gym. She goes there four or five times a week.",
+              "options": [
+                "usually",
+                "never",
+                "hardly ever"
+              ],
+              "answer": 0,
+              "explanation": "Человек ходит в спортзал большую часть недели. Usually означает «обычно». Never и hardly ever противоречат описанию."
+            },
+            {
+              "prompt": "We ___ eat at restaurants. Only once or twice a year.",
+              "options": [
+                "always",
+                "often",
+                "hardly ever"
+              ],
+              "answer": 2,
+              "explanation": "Раз в год или два раза в год — очень редко. Hardly ever означает «почти никогда»."
+            },
+            {
+              "prompt": "He ___ drinks coffee in the afternoon. Sometimes he prefers tea.",
+              "options": [
+                "never",
+                "sometimes",
+                "always"
+              ],
+              "answer": 1,
+              "explanation": "Sometimes означает «иногда». Never исключает действие полностью, always означает, что оно происходит постоянно."
+            }
+          ]
+        },
+        {
+          "id": "ex-3",
+          "title": "A Day in Emma's Life",
+          "instruction": "Read about Emma's daily routine and choose True or False. Прочитайте текст и определите, верны ли утверждения.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "Emma usually wakes up at 7 a.m.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "В тексте указано: usually wakes up at 7."
+            },
+            {
+              "prompt": "She always has breakfast at a café.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 1,
+              "explanation": "Она завтракает дома, а не в кафе."
+            },
+            {
+              "prompt": "Emma never drinks coffee in the evening.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "В тексте используется never."
+            },
+            {
+              "prompt": "She meets her friends after work every day.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 1,
+              "explanation": "Sometimes означает иногда, а не каждый день."
+            },
+            {
+              "prompt": "Emma doesn't work on weekends.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "В тексте прямо сказано doesn't work on weekends."
+            }
+          ],
+          "passage": "Emma is a young designer. She usually wakes up at 7 a.m. and always has breakfast at home. She goes to work at 8:30. Emma often drinks coffee during the day, but she never drinks it in the evening. She sometimes meets her friends after work. She usually goes to bed at 11 p.m. She doesn't work on weekends."
+        },
+        {
+          "id": "ex-4",
+          "title": "Complete Your Daily Routine",
+          "instruction": "Complete the sentences with the correct words. Заполните пропуски подходящими словами. Используйте каждое слово только один раз.",
+          "type": "fill",
+          "items": [
+            {
+              "prompt": "I ___ have breakfast at home. I do it every morning.",
+              "answer": "always",
+              "accepted": [
+                "always"
+              ],
+              "explanation": "Every morning указывает на регулярное действие. Always ставится перед обычным глаголом have."
+            },
+            {
+              "prompt": "My sister ___ up at 6:30 every day.",
+              "answer": "wakes",
+              "accepted": [
+                "wakes"
+              ],
+              "explanation": "My sister = she. В утвердительном Present Simple к глаголу wake добавляется -s."
+            },
+            {
+              "prompt": "He ___ drink coffee. He doesn't like it.",
+              "answer": "never",
+              "accepted": [
+                "never"
+              ],
+              "explanation": "Never означает «никогда». Оно стоит перед обычным глаголом drink. Дополнительное отрицание не требуется."
+            },
+            {
+              "prompt": "She ___ work on Sundays. It's her day off.",
+              "answer": "doesn't",
+              "accepted": [
+                "doesn't"
+              ],
+              "explanation": "Для отрицания с she используем doesn't + начальная форма глагола. Полная конструкция: She doesn't work."
+            },
+            {
+              "prompt": "I ___ usually busy in the morning.",
+              "answer": "am",
+              "accepted": [
+                "am"
+              ],
+              "explanation": "С глаголом to be наречие usually ставится после am. Правильно: I am usually busy."
+            }
+          ],
+          "wordBank": [
+            "always",
+            "usually",
+            "never",
+            "doesn't",
+            "wakes",
+            "am"
+          ]
+        }
+      ],
+      "summaryHtml": "<h3>Your day, your habits</h3><p>Сегодня вы научились:</p><ul><li>Рассказывать о повседневных действиях.</li><li>Использовать наречия always, usually, often, sometimes, hardly ever и never.</li><li>Правильно ставить наречия частотности в предложениях.</li><li>Применять Present Simple для описания привычек.</li></ul><p><strong>Remember:</strong> наречие частотности обычно стоит перед обычным глаголом и после am / is / are.</p>",
+      "resources": [
+        {
+          "label": "Дополнительные материалы",
+          "url": "https://youtu.be/sLSOuFTBaHM?si=Rapfpx8K31MMekCN"
+        }
+      ],
+      "challenge": "Think about your daily routine. Find three things you always do and one thing you never do. Например: I always have breakfast. I always check my phone in the morning. I always drink water. I never go to bed at 2 a.m."
+    },
+    {
+      "id": "day-03",
+      "day": 3,
+      "title": "What Is Happening?",
+      "subtitle": "Present Continuous",
+      "duration": "15–20 минут",
+      "introHtml": "<p>Imagine this: you are sitting in a café. A woman is reading a book, two friends are talking, and a waiter is bringing coffee.</p><p>How can you describe what is happening around you?</p><p>In English, we use Present Continuous to talk about actions happening now.</p><p>Today, you will learn how to describe what people are doing and ask questions about what is happening around you.</p><p>Let's get started!</p><img class=\"lesson-image\" src=\"/english-daily-assets/day3-present-continuous.webp\" alt=\"Present Continuous infographic\">",
+      "exercises": [
+        {
+          "id": "ex-1",
+          "title": "What Are They Doing?",
+          "instruction": "Match the actions with their meanings. Соедините английские выражения с правильным переводом.",
+          "type": "matching",
+          "options": [
+            "A. Ждать автобус",
+            "B. Читать книгу",
+            "C. Готовить ужин",
+            "D. Смотреть видео",
+            "E. Работать за ноутбуком",
+            "F. Разговаривать по телефону"
+          ],
+          "items": [
+            {
+              "prompt": "Cook dinner",
+              "answer": 2,
+              "explanation": "Cook dinner — готовить ужин."
+            },
+            {
+              "prompt": "Work on a laptop",
+              "answer": 4,
+              "explanation": "Work on a laptop — работать за ноутбуком."
+            },
+            {
+              "prompt": "Talk on the phone",
+              "answer": 5,
+              "explanation": "Talk on the phone — разговаривать по телефону."
+            },
+            {
+              "prompt": "Read a book",
+              "answer": 1,
+              "explanation": "Read a book — читать книгу."
+            },
+            {
+              "prompt": "Watch a video",
+              "answer": 3,
+              "explanation": "Watch a video — смотреть видео."
+            },
+            {
+              "prompt": "Wait for a bus",
+              "answer": 0,
+              "explanation": "Wait for a bus — ждать автобус."
+            }
+          ]
+        },
+        {
+          "id": "ex-2",
+          "title": "Choose the Correct Form",
+          "instruction": "Choose the correct option to complete each sentence. Выберите правильный вариант.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "I ___ studying English now.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": 0,
+              "explanation": "С местоимением I используется am. Is используется с he / she / it, а are — с you / we / they."
+            },
+            {
+              "prompt": "She ___ cooking dinner at the moment.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ],
+              "answer": 1,
+              "explanation": "С she используется is. Am и are не подходят к этому подлежащему."
+            },
+            {
+              "prompt": "They ___ watching a video.",
+              "options": [
+                "is",
+                "am",
+                "are"
+              ],
+              "answer": 2,
+              "explanation": "С they используется are. Is и am не согласуются с данным подлежащим."
+            },
+            {
+              "prompt": "He is ___ a book.",
+              "options": [
+                "read",
+                "reading",
+                "reads"
+              ],
+              "answer": 1,
+              "explanation": "После am / is / are используется глагол с окончанием -ing. Read — начальная форма, reads — форма Present Simple."
+            },
+            {
+              "prompt": "We ___ waiting for a bus.",
+              "options": [
+                "are",
+                "is",
+                "am"
+              ],
+              "answer": 0,
+              "explanation": "С we используется are. Остальные варианты нарушают согласование подлежащего и глагола to be."
+            }
+          ]
+        },
+        {
+          "id": "ex-3",
+          "title": "Complete the Sentences",
+          "instruction": "Complete the sentences with the correct form of the verbs in brackets. Заполните пропуски, используя правильную форму глагола в Present Continuous. Для вопроса с двумя пропусками вводите обе формы через /. Для вопроса в задании 4 введите две формы через /: Is / reading.",
+          "type": "fill",
+          "items": [
+            {
+              "prompt": "My mother ___ (cook) dinner now.",
+              "answer": "is cooking",
+              "accepted": [
+                "is cooking"
+              ],
+              "explanation": "С my mother используется is, а cook получает окончание -ing."
+            },
+            {
+              "prompt": "I ___ (not / work) at the moment.",
+              "answer": "am not working",
+              "accepted": [
+                "am not working"
+              ],
+              "explanation": "С I используется am, отрицание образуется добавлением not."
+            },
+            {
+              "prompt": "They ___ (play) football.",
+              "answer": "are playing",
+              "accepted": [
+                "are playing"
+              ],
+              "explanation": "С they используется are, глагол получает -ing."
+            },
+            {
+              "prompt": "___ she ___ (read) a book?",
+              "answer": "Is / reading",
+              "accepted": [
+                "Is / reading",
+                "Is she reading",
+                "is reading"
+              ],
+              "explanation": "В вопросе is ставится перед she. После подлежащего используется reading."
+            },
+            {
+              "prompt": "We ___ (wait) for the bus.",
+              "answer": "are waiting",
+              "accepted": [
+                "are waiting"
+              ],
+              "explanation": "С we используется are."
+            },
+            {
+              "prompt": "He ___ (not / watch) TV.",
+              "answer": "is not watching",
+              "accepted": [
+                "is not watching",
+                "isn't watching"
+              ],
+              "explanation": "С he используется is, отрицание образуется через not."
+            }
+          ]
+        },
+        {
+          "id": "ex-4",
+          "title": "What's Happening in the Park?",
+          "instruction": "Read the text and choose True or False. Прочитайте текст и определите, верны ли утверждения.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "Anna is reading a book.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "В тексте сказано, что Anna is sitting on a bench and reading a book."
+            },
+            {
+              "prompt": "Tom is watching a video.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 1,
+              "explanation": "Tom is talking on the phone. Он разговаривает по телефону, а не смотрит видео."
+            },
+            {
+              "prompt": "Lisa and Mark are playing football.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "Это прямо указано в тексте."
+            },
+            {
+              "prompt": "A little boy is eating a sandwich.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 1,
+              "explanation": "Мальчик ест мороженое — an ice cream."
+            },
+            {
+              "prompt": "A woman is taking photos.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "В последнем предложении текста сказано, что женщина фотографирует."
+            }
+          ],
+          "passage": "It's a sunny afternoon. Anna and her friends are in the park. Anna is sitting on a bench and reading a book. Tom is talking on the phone. Lisa and Mark are playing football. A little boy is eating an ice cream. Some people are walking, and a woman is taking photos. Everyone is enjoying the afternoon."
+        },
+        {
+          "id": "ex-5",
+          "title": "Find and Correct the Mistake",
+          "instruction": "Each sentence has one mistake. Choose the correct version. В каждом предложении есть одна грамматическая ошибка. Выберите правильный вариант.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "She are reading a book.",
+              "options": [
+                "She is reading a book.",
+                "She am reading a book.",
+                "She reading a book."
+              ],
+              "answer": 0,
+              "explanation": "С she используется is. После него нужен глагол с -ing. Вариант B содержит неправильную форму to be, а C пропускает вспомогательный глагол."
+            },
+            {
+              "prompt": "I am work on my laptop.",
+              "options": [
+                "I is working on my laptop.",
+                "I am working on my laptop.",
+                "I working on my laptop."
+              ],
+              "answer": 1,
+              "explanation": "С I используется am, а work превращается в working. В A неверно выбрано is, в C пропущено am."
+            },
+            {
+              "prompt": "They is playing football.",
+              "options": [
+                "They are playing football.",
+                "They am playing football.",
+                "They playing football."
+              ],
+              "answer": 0,
+              "explanation": "С they используется are. В остальных вариантах либо неверная форма to be, либо она отсутствует."
+            },
+            {
+              "prompt": "Are you watch TV?",
+              "options": [
+                "Is you watching TV?",
+                "Are you watching TV?",
+                "Do you watching TV?"
+              ],
+              "answer": 1,
+              "explanation": "В Present Continuous вопрос начинается с are, затем идет подлежащее и глагол с -ing. Do здесь не используется."
+            }
+          ]
+        }
+      ],
+      "summaryHtml": "<h3>Now you can describe what's happening!</h3><p>Great job! Today, you have learned how to use Present Continuous.</p><ul><li>Describe what people are doing right now.</li><li>Talk about actions happening at the moment.</li><li>Make positive and negative sentences.</li><li>Ask questions about current actions.</li></ul><p><strong>Remember: am / is / are + verb-ing.</strong></p><p>You are one step closer to speaking English with confidence!</p>",
+      "resources": [],
+      "challenge": "Look around you! Посмотрите вокруг и найдите три действия, которые происходят прямо сейчас. Попробуйте мысленно описать их на английском: Someone is working. Someone is talking. Someone is walking."
+    },
+    {
+      "id": "day-04",
+      "day": 4,
+      "title": "My Morning",
+      "subtitle": "Present Simple vs Present Continuous · Вопросы и отрицания",
+      "duration": "15–20 минут",
+      "introHtml": "<p>It's 8 a.m. You usually have breakfast at home, but today you're having breakfast at a café.</p><p>You usually walk to work, but today you're taking a taxi.</p><p>How do you talk about your usual routine and what's happening today?</p><p>In English, we use two different tenses. Let's learn how to choose the right one!</p><img class=\"lesson-image\" src=\"/english-daily-assets/day4-tenses.webp\" alt=\"Present Simple and Present Continuous\"><img class=\"lesson-image\" src=\"/english-daily-assets/day4-questions.webp\" alt=\"Questions and negatives\">",
+      "exercises": [
+        {
+          "id": "ex-1",
+          "title": "Habit or happening now?",
+          "instruction": "Match each sentence with the correct situation.",
+          "type": "matching",
+          "options": [
+            "A — Usual routine",
+            "B — Happening now or today"
+          ],
+          "items": [
+            {
+              "prompt": "I wake up at 7 every day.",
+              "options": null,
+              "answer": 0,
+              "explanation": "Привычка или регулярное действие. Используем Present Simple."
+            },
+            {
+              "prompt": "She is making breakfast now.",
+              "options": null,
+              "answer": 1,
+              "explanation": "Действие происходит сейчас. Используем Present Continuous."
+            },
+            {
+              "prompt": "We usually drink tea in the morning.",
+              "options": null,
+              "answer": 0,
+              "explanation": "Привычка или регулярное действие. Используем Present Simple."
+            },
+            {
+              "prompt": "They are getting ready for work.",
+              "options": null,
+              "answer": 1,
+              "explanation": "Действие происходит сейчас. Используем Present Continuous."
+            },
+            {
+              "prompt": "He doesn't eat breakfast.",
+              "options": null,
+              "answer": 0,
+              "explanation": "Обычная привычка. Используем Present Simple."
+            },
+            {
+              "prompt": "I'm working from home today.",
+              "options": null,
+              "answer": 1,
+              "explanation": "Временная ситуация сегодня. Используем Present Continuous."
+            }
+          ]
+        },
+        {
+          "id": "ex-2",
+          "title": "Choose the right tense",
+          "instruction": "Choose the correct option.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "I usually ___ coffee before work.",
+              "options": [
+                "drink",
+                "am drinking",
+                "drinks"
+              ],
+              "answer": 0,
+              "explanation": "Usually указывает на привычку. С I не добавляем -s."
+            },
+            {
+              "prompt": "Look! My sister ___ breakfast.",
+              "options": [
+                "makes",
+                "is making",
+                "make"
+              ],
+              "answer": 1,
+              "explanation": "Look! показывает, что действие происходит сейчас. Используем am / is / are + V-ing."
+            },
+            {
+              "prompt": "He usually ___ to work, but today he ___ a taxi.",
+              "options": [
+                "walks / is taking",
+                "is walking / takes",
+                "walk / is take"
+              ],
+              "answer": 0,
+              "explanation": "Usually обозначает привычку, today — временную ситуацию."
+            },
+            {
+              "prompt": "___ you usually have breakfast at home?",
+              "options": [
+                "Are",
+                "Does",
+                "Do"
+              ],
+              "answer": 2,
+              "explanation": "Вопрос о привычке строится через Do."
+            },
+            {
+              "prompt": "Why ___ you ___ now?",
+              "options": [
+                "do / run",
+                "are / running",
+                "does / running"
+              ],
+              "answer": 1,
+              "explanation": "Now указывает на действие в данный момент: Are + subject + V-ing."
+            },
+            {
+              "prompt": "She ___ coffee every morning, but today she ___ tea.",
+              "options": [
+                "doesn't drink / is drinking",
+                "isn't drinking / drinks",
+                "don't drink / drinking"
+              ],
+              "answer": 0,
+              "explanation": "Привычка выражена через Present Simple, временная ситуация — через Present Continuous."
+            }
+          ]
+        },
+        {
+          "id": "ex-3",
+          "title": "Complete the conversation",
+          "instruction": "Complete the dialogue using the correct form of the verbs. Для заданий с двумя пропусками введите обе формы через /, например: Do / wake up.",
+          "type": "fill",
+          "items": [
+            {
+              "prompt": "Anna: What time ___ you usually ___ (wake up)?",
+              "answer": "Do / wake up",
+              "accepted": [
+                "Do / wake up",
+                "Do wake up"
+              ],
+              "explanation": "Вопрос о привычке, поэтому используется Present Simple."
+            },
+            {
+              "prompt": "Kate: I ___ (wake up) at 7 a.m.",
+              "answer": "wake up",
+              "accepted": [
+                "wake up"
+              ],
+              "explanation": "Регулярное действие."
+            },
+            {
+              "prompt": "But today I ___ (not / get up) early.",
+              "answer": "am not getting up",
+              "accepted": [
+                "am not getting up"
+              ],
+              "explanation": "Сегодня ситуация отличается от обычной; используем Present Continuous."
+            },
+            {
+              "prompt": "Anna: ___ you ___ (have) breakfast now?",
+              "answer": "Are / having",
+              "accepted": [
+                "Are / having",
+                "Are having"
+              ],
+              "explanation": "Вопрос о действии сейчас."
+            },
+            {
+              "prompt": "Kate: No, I ___.",
+              "answer": "am not",
+              "accepted": [
+                "am not"
+              ],
+              "explanation": "Краткий отрицательный ответ на вопрос в Present Continuous."
+            },
+            {
+              "prompt": "I ___ (make) coffee.",
+              "answer": "am making",
+              "accepted": [
+                "am making"
+              ],
+              "explanation": "Действие происходит в момент разговора."
+            }
+          ]
+        },
+        {
+          "id": "ex-4",
+          "title": "Find and fix the mistake",
+          "instruction": "Each sentence has one mistake. Choose the correct version.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "She don't wake up early.",
+              "options": [
+                "She doesn't wake up early.",
+                "She isn't wake up early.",
+                "She don't wakes up early."
+              ],
+              "answer": 0,
+              "explanation": "С she используем doesn't + V1. Другие варианты смешивают времена или неверно выбирают вспомогательный глагол."
+            },
+            {
+              "prompt": "Are you make breakfast now?",
+              "options": [
+                "Do you making breakfast now?",
+                "Are you making breakfast now?",
+                "Does you make breakfast now?"
+              ],
+              "answer": 1,
+              "explanation": "Для Present Continuous используем are + V-ing. Остальные варианты смешивают конструкции двух времен."
+            },
+            {
+              "prompt": "Does he drinks coffee?",
+              "options": [
+                "Do he drink coffee?",
+                "Does he drink coffee?",
+                "Is he drinks coffee?"
+              ],
+              "answer": 1,
+              "explanation": "После Does используем начальную форму глагола без -s."
+            },
+            {
+              "prompt": "I am not having breakfast every day.",
+              "options": [
+                "I don't have breakfast every day.",
+                "I doesn't have breakfast every day.",
+                "I not have breakfast every day."
+              ],
+              "answer": 0,
+              "explanation": "Every day указывает на привычку, поэтому используем Present Simple и don't."
+            },
+            {
+              "prompt": "Is she getting dressed every morning?",
+              "options": [
+                "Does she get dressed every morning?",
+                "Do she gets dressed every morning?",
+                "Is she get dressed every morning?"
+              ],
+              "answer": 0,
+              "explanation": "Every morning указывает на привычку. Используем Does + subject + V1."
+            }
+          ]
+        },
+        {
+          "id": "ex-5",
+          "title": "A different morning",
+          "instruction": "Read the text and choose True or False.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "Emma usually wakes up at 6:30 a.m.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "В тексте указано: usually wakes up at 6:30."
+            },
+            {
+              "prompt": "Emma is having breakfast at home today.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 1,
+              "explanation": "Сегодня она не завтракает дома: isn't having breakfast."
+            },
+            {
+              "prompt": "Her husband is making coffee now.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "Ее муж готовит кофе: is making coffee."
+            },
+            {
+              "prompt": "Emma doesn't usually leave home without breakfast.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "answer": 0,
+              "explanation": "Она обычно не выходит из дома без завтрака."
+            }
+          ],
+          "passage": "Emma usually wakes up at 6:30 a.m. She has breakfast at home and drinks a cup of coffee before work. Today is different. She isn't having breakfast at home because she is late. She is getting dressed quickly and looking for her keys. Her husband is making coffee in the kitchen. Emma doesn't usually leave home without breakfast, but today she is in a hurry!"
+        }
+      ],
+      "summaryHtml": "<h3>What have you learned?</h3><p>Сегодня ты научился различать два времени и выбирать подходящее в зависимости от ситуации.</p><p><strong>Present Simple:</strong> I usually walk to work. — Я обычно хожу на работу пешком.</p><p><strong>Present Continuous:</strong> I'm taking a taxi today. — Сегодня я еду на такси.</p><ul><li>Рассказывать о привычках и временных ситуациях.</li><li>Сравнивать обычный распорядок и то, что происходит сегодня.</li><li>Задавать вопросы и строить отрицания в двух временах.</li></ul>",
+      "resources": [
+        {
+          "label": "Дополнительный материал",
+          "url": "https://youtu.be/CAEHG9bBBSc?si=6To08qXK1mRI6l8v"
+        }
+      ],
+      "challenge": "Think about your morning. Complete these sentences: I usually ... / But today I'm ..."
+    },
+    {
+      "id": "day-05",
+      "day": 5,
+      "title": "There Is / There Are",
+      "subtitle": "Описание пространства",
+      "duration": "15–20 минут",
+      "introHtml": "<p>Imagine you are showing your room to a friend. You want to tell them what is in your room and where everything is.</p><p>There is a big bed next to the window. There are two chairs near the table. This is my favourite lamp, and that is my bookshelf.</p><p>Today, you will learn how to describe places and talk about things around you.</p><img class=\"lesson-image\" src=\"/english-daily-assets/day5-there-is-are.webp\" alt=\"There is and There are\"><img class=\"lesson-image\" src=\"/english-daily-assets/day5-demonstratives.webp\" alt=\"This, That, These, Those\">",
+      "exercises": [
+        {
+          "id": "ex-1",
+          "title": "One or More?",
+          "instruction": "Choose the correct option to complete each sentence.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "There ___ a big sofa in the living room.",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": 0,
+              "explanation": "Sofa — один предмет, поэтому используем There is. Are используется с множественным числом; am не подходит к конструкции."
+            },
+            {
+              "prompt": "There ___ three pictures on the wall.",
+              "options": [
+                "is",
+                "are",
+                "be"
+              ],
+              "answer": 1,
+              "explanation": "Pictures — множественное число, поэтому используем are."
+            },
+            {
+              "prompt": "There ___ a mirror next to the door.",
+              "options": [
+                "are",
+                "is",
+                "am"
+              ],
+              "answer": 1,
+              "explanation": "Mirror — один предмет. Используем There is."
+            },
+            {
+              "prompt": "There ___ two lamps in my bedroom.",
+              "options": [
+                "is",
+                "are",
+                "isn't"
+              ],
+              "answer": 1,
+              "explanation": "Two lamps — множественное число. Используем There are."
+            }
+          ]
+        },
+        {
+          "id": "ex-2",
+          "title": "Near or Far?",
+          "instruction": "Match the words with their meanings.",
+          "type": "matching",
+          "options": [
+            "A. Вон те",
+            "B. Эти",
+            "C. Это / этот / эта (рядом)",
+            "D. Вон тот / та"
+          ],
+          "items": [
+            {
+              "prompt": "This",
+              "options": null,
+              "answer": 2,
+              "explanation": "This — один предмет рядом."
+            },
+            {
+              "prompt": "That",
+              "options": null,
+              "answer": 3,
+              "explanation": "That — один предмет далеко."
+            },
+            {
+              "prompt": "These",
+              "options": null,
+              "answer": 1,
+              "explanation": "These — несколько предметов рядом."
+            },
+            {
+              "prompt": "Those",
+              "options": null,
+              "answer": 0,
+              "explanation": "Those — несколько предметов далеко."
+            }
+          ]
+        },
+        {
+          "id": "ex-3",
+          "title": "Complete the Room",
+          "instruction": "Complete the sentences with the correct words.",
+          "type": "fill",
+          "items": [
+            {
+              "prompt": "There ___ a bed in my room.",
+              "answer": "is",
+              "accepted": [
+                "is"
+              ],
+              "explanation": "Один предмет — bed."
+            },
+            {
+              "prompt": "There ___ two windows next to the desk.",
+              "answer": "are",
+              "accepted": [
+                "are"
+              ],
+              "explanation": "Два окна — множественное число."
+            },
+            {
+              "prompt": "There ___ a TV in my bedroom. I don't have one.",
+              "answer": "isn't",
+              "accepted": [
+                "isn't"
+              ],
+              "explanation": "Отрицание с одним предметом."
+            },
+            {
+              "prompt": "There ___ any chairs in the kitchen. We don't have chairs there.",
+              "answer": "aren't",
+              "accepted": [
+                "aren't"
+              ],
+              "explanation": "Исправленная версия из исходного материала: отрицание с множественным числом — aren't."
+            },
+            {
+              "prompt": "There ___ a bookshelf next to the door.",
+              "answer": "is",
+              "accepted": [
+                "is"
+              ],
+              "explanation": "Один предмет — bookshelf."
+            }
+          ],
+          "wordBank": [
+            "is",
+            "are",
+            "isn't",
+            "aren't"
+          ]
+        },
+        {
+          "id": "ex-4",
+          "title": "Find the Mistake",
+          "instruction": "Each sentence has one mistake. Choose the correct version.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "There are a table in the kitchen.",
+              "options": [
+                "There is a table in the kitchen.",
+                "There are two tables in the kitchen.",
+                "There is two table in the kitchen."
+              ],
+              "answer": 0,
+              "explanation": "Один стол — There is. Вариант B меняет количество предметов; в C неверно употреблено two table."
+            },
+            {
+              "prompt": "These is my books.",
+              "options": [
+                "This are my books.",
+                "These are my books.",
+                "Those is my books."
+              ],
+              "answer": 1,
+              "explanation": "These используется с несколькими близкими предметами; are согласуется с множественным числом."
+            },
+            {
+              "prompt": "Is there two chairs in the room?",
+              "options": [
+                "Are there two chairs in the room?",
+                "Is there a two chairs in the room?",
+                "Are there a chair in the room?"
+              ],
+              "answer": 0,
+              "explanation": "Two chairs — множественное число, поэтому Are there. Нельзя ставить a перед two chairs."
+            }
+          ]
+        },
+        {
+          "id": "ex-5",
+          "title": "What's in the Room?",
+          "instruction": "Read the text and choose the correct answers.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "How many lamps are there in the bedroom?",
+              "options": [
+                "One",
+                "Two",
+                "Three"
+              ],
+              "answer": 1,
+              "explanation": "В тексте сказано: There are two small lamps."
+            },
+            {
+              "prompt": "Where is the chair?",
+              "options": [
+                "Next to the window.",
+                "Under the desk.",
+                "Near the bed."
+              ],
+              "answer": 1,
+              "explanation": "В тексте сказано: a chair under it. Местоимение it относится к desk."
+            },
+            {
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "There are a big bed.",
+                "There is a desk near the door.",
+                "There is two lamps."
+              ],
+              "answer": 1,
+              "explanation": "Один письменный стол: There is a desk. Bed требует There is; two lamps — There are."
+            },
+            {
+              "prompt": "What does the word Those refer to?",
+              "options": [
+                "The plants near the window.",
+                "The book on the desk.",
+                "The lamps on the tables."
+              ],
+              "answer": 0,
+              "explanation": "Those используется для нескольких предметов на расстоянии. В тексте это растения."
+            }
+          ],
+          "passage": "My Bedroom: This is my bedroom. There is a big bed next to the window. There are two small lamps on the bedside tables. There is a desk near the door and a chair under it. This is my favourite book on the desk. Those are my plants near the window. There isn't a TV in my room."
+        }
+      ],
+      "summaryHtml": "<h3>What have you learned today?</h3><p>Today, you have learned how to describe a room and talk about things around you.</p><ul><li>Use There is for one object.</li><li>Use There are for two or more objects.</li><li>Ask questions about things in a place.</li><li>Describe where objects are.</li><li>Use This, That, These and Those to point to objects near or far.</li></ul>",
+      "resources": [
+        {
+          "label": "Дополнительный материал",
+          "url": "https://youtu.be/Gljkteyo2HM?si=H8dH2H-UXY6bAM4Y"
+        }
+      ],
+      "challenge": "Look around your room. Find one object near you, one object far from you, two objects near you and two objects far from you. Try to name them in English using This, That, These and Those.\n\nFor example:\nThis is my phone.\nThat is my window.\nThese are my books.\nThose are my chairs."
+    },
+    {
+      "id": "day-06",
+      "day": 6,
+      "title": "Around the House",
+      "subtitle": "Предлоги места и бытовая лексика",
+      "duration": "15–20 минут",
+      "introHtml": "<p><strong>Welcome home!</strong></p><p>Imagine you are showing your friend around your house.</p><p>You want to explain where the fridge is, where you keep your clothes and what is in front of your sofa.</p><p>Can you describe your home in English?</p><p>Today, you will learn how to talk about the position of things around your house.</p><p>Let's get started!</p><img class=\"lesson-image\" src=\"/english-daily-assets/day6-prepositions.webp\" alt=\"Prepositions of place\">",
+      "exercises": [
+        {
+          "id": "ex-1",
+          "title": "Find the Right Position",
+          "instruction": "Choose the correct preposition. Выберите подходящий предлог места.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "The cat is ___ the sofa. You can't see it because the sofa is in front of it.",
+              "options": [
+                "behind",
+                "between",
+                "opposite"
+              ],
+              "answer": 0,
+              "explanation": "Behind — за предметом, поэтому подходит по смыслу. Between — между двумя предметами, здесь нет двух объектов. Opposite — напротив, но речь идет о предмете, скрытом за диваном."
+            },
+            {
+              "prompt": "The coffee table is ___ the sofa and the armchair.",
+              "options": [
+                "behind",
+                "between",
+                "in front of"
+              ],
+              "answer": 1,
+              "explanation": "Between используется, когда предмет находится между двумя другими. Behind означает за предметом. In front of означает перед предметом, а не между двумя предметами."
+            },
+            {
+              "prompt": "The TV is on one wall. The sofa is on the opposite wall. The sofa is ___ the TV.",
+              "options": [
+                "under",
+                "opposite",
+                "behind"
+              ],
+              "answer": 1,
+              "explanation": "Opposite означает напротив, что соответствует описанию. Under означает под. Behind означает за."
+            },
+            {
+              "prompt": "The shoes are ___ the door. You can see them when you enter the room.",
+              "options": [
+                "in front of",
+                "between",
+                "opposite"
+              ],
+              "answer": 0,
+              "explanation": "In front of означает перед. Between требует двух объектов, между которыми находится предмет. Opposite означает напротив, а не непосредственно перед дверью."
+            }
+          ]
+        },
+        {
+          "id": "ex-2",
+          "title": "Around the House",
+          "instruction": "Match the words with their meanings. Соедините английские слова с переводом.",
+          "type": "matching",
+          "options": [
+            "A. Шкаф для одежды",
+            "B. Раковина",
+            "C. Кухня",
+            "D. Ванная комната",
+            "E. Холодильник",
+            "F. Плита",
+            "G. Шкафчик",
+            "H. Прихожая, коридор"
+          ],
+          "items": [
+            {
+              "prompt": "Kitchen",
+              "answer": 2,
+              "explanation": "Kitchen — помещение, где готовят еду."
+            },
+            {
+              "prompt": "Bathroom",
+              "answer": 3,
+              "explanation": "Bathroom — помещение с ванной или душем."
+            },
+            {
+              "prompt": "Fridge",
+              "answer": 4,
+              "explanation": "Fridge — холодильник, где хранят продукты."
+            },
+            {
+              "prompt": "Cooker",
+              "answer": 5,
+              "explanation": "Cooker — кухонная плита."
+            },
+            {
+              "prompt": "Sink",
+              "answer": 1,
+              "explanation": "Sink — раковина для мытья посуды или рук."
+            },
+            {
+              "prompt": "Wardrobe",
+              "answer": 0,
+              "explanation": "Wardrobe — большой шкаф для одежды."
+            },
+            {
+              "prompt": "Cupboard",
+              "answer": 6,
+              "explanation": "Cupboard — шкафчик для хранения посуды и других вещей."
+            },
+            {
+              "prompt": "Hallway",
+              "answer": 7,
+              "explanation": "Hallway — коридор или прихожая."
+            }
+          ]
+        },
+        {
+          "id": "ex-3",
+          "title": "Complete the Description",
+          "instruction": "Choose the correct preposition to complete each sentence. Выберите подходящий предлог для каждого предложения.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "There is a fridge ___ the kitchen.",
+              "options": [
+                "in",
+                "behind",
+                "between"
+              ],
+              "answer": 0,
+              "explanation": "In означает внутри помещения. Behind означает за предметом. Between требует двух объектов."
+            },
+            {
+              "prompt": "The cooker is ___ the fridge and the sink.",
+              "options": [
+                "opposite",
+                "between",
+                "under"
+              ],
+              "answer": 1,
+              "explanation": "Between используется между двумя объектами. Opposite означает напротив. Under означает под."
+            },
+            {
+              "prompt": "There is a small table ___ the sofa.",
+              "options": [
+                "in front of",
+                "behind",
+                "between"
+              ],
+              "answer": 0,
+              "explanation": "In front of означает перед диваном. Behind означает за диваном. Between требует двух объектов, между которыми расположен стол."
+            },
+            {
+              "prompt": "The wardrobe is ___ the door. You can't see it when you enter the room because the door is in front of it.",
+              "options": [
+                "opposite",
+                "behind",
+                "between"
+              ],
+              "answer": 1,
+              "explanation": "Behind означает за предметом. Opposite означает напротив. Between используется для расположения между двумя предметами."
+            },
+            {
+              "prompt": "The bathroom is ___ the bedroom. They are on opposite sides of the hallway.",
+              "options": [
+                "opposite",
+                "under",
+                "on"
+              ],
+              "answer": 0,
+              "explanation": "Opposite означает напротив. Under означает под. On означает на поверхности."
+            }
+          ]
+        },
+        {
+          "id": "ex-4",
+          "title": "Spot the Mistake",
+          "instruction": "Each sentence has one mistake. Choose the correct version. В каждом предложении есть одна ошибка. Выберите правильный вариант.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "The sofa is in front the TV.",
+              "options": [
+                "The sofa is in front of the TV.",
+                "The sofa is in the front the TV.",
+                "The sofa in front of the TV."
+              ],
+              "answer": 0,
+              "explanation": "In front of — устойчивая конструкция из трех слов. В предложении также необходим глагол is."
+            },
+            {
+              "prompt": "The table is between the sofa.",
+              "options": [
+                "The table is between two sofas.",
+                "The table is between of the sofas.",
+                "The table between two sofas."
+              ],
+              "answer": 0,
+              "explanation": "Between обозначает положение между двумя объектами. В варианте A также правильно используется глагол is."
+            },
+            {
+              "prompt": "The fridge are next to the cooker.",
+              "options": [
+                "The fridge is next to the cooker.",
+                "The fridge are opposite the cooker.",
+                "The fridge next to the cooker."
+              ],
+              "answer": 0,
+              "explanation": "Fridge — существительное в единственном числе, поэтому используем is. Вариант B сохраняет неправильное are, а в C отсутствует глагол."
+            },
+            {
+              "prompt": "The chairs is behind the table.",
+              "options": [
+                "The chairs are behind the table.",
+                "The chairs is opposite the table.",
+                "The chairs behind the table."
+              ],
+              "answer": 0,
+              "explanation": "Chairs — множественное число, поэтому используем are. В остальных вариантах сохраняется ошибка согласования или пропущен глагол."
+            }
+          ]
+        },
+        {
+          "id": "ex-5",
+          "title": "A Tour Around the House",
+          "instruction": "Read the text and choose the correct answers. Прочитайте описание дома и ответьте на вопросы.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "Where is the kitchen?",
+              "options": [
+                "Opposite the bathroom.",
+                "Behind the bathroom.",
+                "In front of the bathroom."
+              ],
+              "answer": 0,
+              "explanation": "В тексте прямо сказано: The kitchen is opposite the bathroom. Opposite означает напротив."
+            },
+            {
+              "prompt": "Where is the cooker?",
+              "options": [
+                "Next to the sofa.",
+                "Between the fridge and the sink.",
+                "Behind the cupboard."
+              ],
+              "answer": 1,
+              "explanation": "Плита находится между холодильником и раковиной. Это значение between."
+            },
+            {
+              "prompt": "Where is the coffee table?",
+              "options": [
+                "Behind the sofa.",
+                "Opposite the TV.",
+                "In front of the sofa."
+              ],
+              "answer": 2,
+              "explanation": "In front of означает перед диваном."
+            },
+            {
+              "prompt": "Where is the wardrobe?",
+              "options": [
+                "Next to the bed.",
+                "Between the bed and the door.",
+                "Opposite the bed."
+              ],
+              "answer": 0,
+              "explanation": "В тексте указано, что шкаф находится рядом с кроватью."
+            },
+            {
+              "prompt": "Where are the books?",
+              "options": [
+                "Under the bed.",
+                "On the small table.",
+                "In the wardrobe."
+              ],
+              "answer": 1,
+              "explanation": "On означает на поверхности предмета. В данном случае книги лежат на маленьком столе."
+            }
+          ],
+          "passage": "Welcome to my home! There is a small hallway near the front door. The kitchen is opposite the bathroom. In the kitchen, there is a fridge next to the cupboard. The cooker is between the fridge and the sink. The living room is quite big. There is a sofa opposite the TV. A coffee table is in front of the sofa, and a lamp is behind it. In my bedroom, there is a wardrobe next to the bed. My books are on the small table. I really like my home!"
+        }
+      ],
+      "summaryHtml": "<h3>What have you learned today?</h3><p>Сегодня вы научились точнее описывать расположение предметов в доме.</p><p>Вы изучили четыре новых предлога:</p><ul><li>Behind — за.</li><li>In front of — перед.</li><li>Between — между.</li><li>Opposite — напротив.</li></ul><p>Также вы повторили знакомые конструкции in, on, under, next to и near, расширили бытовую лексику и закрепили использование There is / There are в описании помещений.</p><p><strong>Now you can describe your home in more detail!</strong></p>",
+      "resources": [],
+      "challenge": "Посмотрите на свою комнату и найдите три предмета. Попробуйте мысленно описать их расположение на английском языке, используя три разных предлога места. Например: My bed is next to the window. My bag is under the table. My wardrobe is opposite the bed."
+    },
+    {
+      "id": "day-07",
+      "day": 7,
+      "title": "Weekly Review",
+      "subtitle": "Повторение и мини-тест",
+      "duration": "15–20 минут",
+      "introHtml": "<p><strong>Your first week is almost complete!</strong></p><p>You have learned how to talk about your daily routine, describe what is happening now and talk about your home.</p><p>Today, it is time to put everything together.</p><p>Let's see how much you remember and how confidently you can use English in everyday situations.</p><p><em>Ready? Let's review!</em></p><img class=\"lesson-image\" src=\"/english-daily-assets/day7-review.webp\" alt=\"Weekly grammar review\">",
+      "exercises": [
+        {
+          "id": "ex-1",
+          "title": "Match the Meaning",
+          "instruction": "Соедини английские выражения с их значениями.",
+          "type": "matching",
+          "options": [
+            "A. Готовить ужин",
+            "B. Просыпаться",
+            "C. Работать за ноутбуком",
+            "D. Смотреть видео",
+            "E. Разговаривать по телефону",
+            "F. Читать книгу"
+          ],
+          "items": [
+            {
+              "prompt": "Wake up",
+              "options": null,
+              "answer": 1,
+              "explanation": "Wake up — просыпаться, начинать день."
+            },
+            {
+              "prompt": "Work on a laptop",
+              "options": null,
+              "answer": 2,
+              "explanation": "Work on a laptop — работать за ноутбуком."
+            },
+            {
+              "prompt": "Cook dinner",
+              "options": null,
+              "answer": 0,
+              "explanation": "Cook dinner — готовить ужин."
+            },
+            {
+              "prompt": "Talk on the phone",
+              "options": null,
+              "answer": 4,
+              "explanation": "Talk on the phone — разговаривать по телефону."
+            },
+            {
+              "prompt": "Watch a video",
+              "options": null,
+              "answer": 3,
+              "explanation": "Watch a video — смотреть видео."
+            },
+            {
+              "prompt": "Read a book",
+              "options": null,
+              "answer": 5,
+              "explanation": "Read a book — читать книгу."
+            }
+          ]
+        },
+        {
+          "id": "ex-2",
+          "title": "Choose the Right Tense",
+          "instruction": "Выбери правильную форму глагола. Обращай внимание на контекст и временные маркеры.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "She usually _____ breakfast at 8.",
+              "options": [
+                "has",
+                "is having",
+                "have"
+              ],
+              "answer": 0,
+              "explanation": "Usually указывает на регулярное действие. С he / she / it глагол получает окончание -s."
+            },
+            {
+              "prompt": "Look! The children _____ in the garden.",
+              "options": [
+                "play",
+                "are playing",
+                "plays"
+              ],
+              "answer": 1,
+              "explanation": "Look! показывает, что действие происходит сейчас. Нужна конструкция are + V-ing."
+            },
+            {
+              "prompt": "I _____ TV every evening.",
+              "options": [
+                "am watching",
+                "watches",
+                "watch"
+              ],
+              "answer": 2,
+              "explanation": "Every evening обозначает привычное действие. С I используем начальную форму глагола."
+            },
+            {
+              "prompt": "He _____ on his laptop right now.",
+              "options": [
+                "works",
+                "is working",
+                "work"
+              ],
+              "answer": 1,
+              "explanation": "Right now указывает на действие в данный момент. Для he нужна форма is + working."
+            },
+            {
+              "prompt": "We _____ coffee in the morning.",
+              "options": [
+                "drinks",
+                "are drinking",
+                "drink"
+              ],
+              "answer": 2,
+              "explanation": "Речь идет о привычке. С we используется начальная форма глагола."
+            }
+          ]
+        },
+        {
+          "id": "ex-3",
+          "title": "Complete the Room",
+          "instruction": "Вставь правильную форму There is или There are.",
+          "type": "fill",
+          "items": [
+            {
+              "prompt": "_____ a sofa in the living room.",
+              "answer": "There is",
+              "accepted": [
+                "There is"
+              ],
+              "explanation": "There is используется с одним предметом."
+            },
+            {
+              "prompt": "_____ two chairs near the table.",
+              "answer": "There are",
+              "accepted": [
+                "There are"
+              ],
+              "explanation": "There are используется с несколькими предметами."
+            },
+            {
+              "prompt": "_____ a mirror in the bathroom.",
+              "answer": "There is",
+              "accepted": [
+                "There is"
+              ],
+              "explanation": "Mirror — один предмет."
+            },
+            {
+              "prompt": "_____ three books on the desk.",
+              "answer": "There are",
+              "accepted": [
+                "There are"
+              ],
+              "explanation": "Three books — множественное число."
+            },
+            {
+              "prompt": "_____ a wardrobe next to the bed.",
+              "answer": "There is",
+              "accepted": [
+                "There is"
+              ],
+              "explanation": "Wardrobe — один предмет."
+            }
+          ],
+          "wordBank": [
+            "There is",
+            "There are"
+          ]
+        },
+        {
+          "id": "ex-4",
+          "title": "Where Is It?",
+          "instruction": "Соедини предложения с правильным значением.",
+          "type": "matching",
+          "options": [
+            "A. Книга между двумя стульями",
+            "B. Кот под столом",
+            "C. Лампа рядом с диваном",
+            "D. Зеркало напротив двери",
+            "E. Обувь позади двери"
+          ],
+          "items": [
+            {
+              "prompt": "The cat is under the table",
+              "options": null,
+              "answer": 1,
+              "explanation": "Under — под предметом."
+            },
+            {
+              "prompt": "The lamp is next to the sofa",
+              "options": null,
+              "answer": 2,
+              "explanation": "Next to — рядом."
+            },
+            {
+              "prompt": "The book is between two chairs",
+              "options": null,
+              "answer": 0,
+              "explanation": "Between — между двумя объектами."
+            },
+            {
+              "prompt": "The mirror is opposite the door",
+              "options": null,
+              "answer": 3,
+              "explanation": "Opposite — напротив."
+            },
+            {
+              "prompt": "The shoes are behind the door",
+              "options": null,
+              "answer": 4,
+              "explanation": "Behind — позади."
+            }
+          ]
+        },
+        {
+          "id": "ex-5",
+          "title": "Find and Fix the Mistake",
+          "instruction": "В каждом предложении есть одна грамматическая ошибка. Выбери правильный вариант.",
+          "type": "choice",
+          "items": [
+            {
+              "prompt": "She don't work on Sundays.",
+              "options": [
+                "She doesn't work on Sundays.",
+                "She isn't work on Sundays.",
+                "She don't works on Sundays."
+              ],
+              "answer": 0,
+              "explanation": "С she используем doesn't, после которого глагол стоит без окончания -s."
+            },
+            {
+              "prompt": "They is watching TV now.",
+              "options": [
+                "They are watching TV now.",
+                "They watch TV now.",
+                "They watching TV now."
+              ],
+              "answer": 0,
+              "explanation": "С they используется are. Для действия сейчас необходима конструкция are + V-ing."
+            },
+            {
+              "prompt": "There are a bed in my room.",
+              "options": [
+                "There are bed in my room.",
+                "There is a bed in my room.",
+                "There is two beds in my room."
+              ],
+              "answer": 1,
+              "explanation": "A bed — один предмет, поэтому используем There is."
+            },
+            {
+              "prompt": "The book is in the table.",
+              "options": [
+                "The book is on the table.",
+                "The book is under the table.",
+                "The book is between the table."
+              ],
+              "answer": 0,
+              "explanation": "В данном контексте книга находится на поверхности стола, поэтому используем on."
+            },
+            {
+              "prompt": "He is work at the moment.",
+              "options": [
+                "He works at the moment.",
+                "He is working at the moment.",
+                "He are working at the moment."
+              ],
+              "answer": 1,
+              "explanation": "At the moment указывает на действие сейчас. После is требуется глагол с окончанием -ing."
+            }
+          ]
+        }
+      ],
+      "finalCheck": {
+        "title": "Weekly Check",
+        "instruction": "You've made it to the end of your first week! Answer five questions to check what you remember. Don't worry about mistakes — they help you see what you need to practise. Let's see how much you've learned!",
+        "available": 1,
+        "total": 5,
+        "items": [
+          {
+            "prompt": "My brother _____ to work every day.",
+            "options": [
+              "is going",
+              "goes",
+              "go",
+              "going"
+            ],
+            "answer": 1,
+            "explanation": "Every day указывает на привычное действие. С my brother (he) в Present Simple используется форма goes."
+          }
+        ],
+        "note": "В исходном материале указано 5 вопросов, но заполнен только первый. В приложении доступен именно этот вопрос; четыре остальных не добавлялись. Мини-тест диагностический и не блокирует переход к следующему уроку.",
+        "type": "choice"
+      },
+      "summaryHtml": "<h3>WEEK 1 COMPLETE ·</h3><p><strong>Well done! Your first week is complete.</strong></p><p>You've reviewed the basics and practised using English in everyday situations.</p><p>Now you can:</p><ul><li>Talk about your daily routine.</li><li>Describe what is happening right now.</li><li>Use Present Simple and Present Continuous.</li><li>Describe your home and rooms.</li><li>Talk about where things are.</li></ul><p><strong>Your first week is behind you. Keep going!</strong></p>",
+      "resources": [],
+      "challenge": "Посмотрите вокруг себя и попробуйте мысленно описать свою комнату на английском языке. Используйте три конструкции: There is / There are — что находится в комнате; Prepositions of place — где расположены предметы; Present Continuous — что вы или другие люди делаете сейчас. Example: There is a laptop on my desk. There are two books next to it. I'm sitting on my chair and reading."
+    }
+  ]
+}

@@ -4,70 +4,439 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F5F1EB">
-  <title>English Daily — private preview</title>
+  <title>English Daily — Back to Basics</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root { color-scheme: light; --cream: #F5F1EB; --burgundy: #7A1E2C; --ink: #252321; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 32px 22px;
-      background: var(--cream); color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-      display: grid; place-items: center;
+    :root {
+      color-scheme: light;
+      --cream:#F5F1EB; --paper:#FFFEFC; --burgundy:#7A1E2C;
+      --ink:#252321; --muted:#77716B; --line:#E6DED5;
+      --rose:#F3E5E5; --rose2:#FAF2F1; --green:#426A55; --green-bg:#EAF2EC;
+      --red:#963E42; --red-bg:#F8EAEA; --shadow:0 12px 32px rgba(62,38,33,.06);
     }
-    main { width: min(100%, 520px); text-align: center; }
-    .eyebrow { color: var(--burgundy); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
-    h1 { margin: 16px 0 10px; color: var(--burgundy); font: 500 clamp(38px, 9vw, 58px)/1.02 Georgia, serif; }
-    p { margin: 0 auto; max-width: 360px; font-size: 15px; line-height: 1.65; }
-    .status { margin: 30px auto 0; padding: 16px 18px; border: 1px solid rgba(122,30,44,.18); border-radius: 14px; background: rgba(255,255,255,.55); }
-    .status strong { display: block; margin-bottom: 5px; color: var(--burgundy); font-size: 13px; }
-    .status span { font-size: 13px; line-height: 1.5; }
-    [hidden] { display: none !important; }
+    * { box-sizing:border-box; }
+    html { background:var(--cream); }
+    body { margin:0; min-height:100vh; background:var(--cream); color:var(--ink); font-family:Arial,Helvetica,sans-serif; -webkit-font-smoothing:antialiased; }
+    button,input,select { font:inherit; }
+    button { cursor:pointer; }
+    .shell { width:min(100%,760px); margin:0 auto; padding:calc(18px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom)); }
+    .brandbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; }
+    .eyebrow { color:var(--burgundy); font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    .brand { margin-top:5px; font:500 29px/1 Georgia,'Times New Roman',serif; color:var(--burgundy); letter-spacing:-.03em; }
+    .brand span { color:var(--ink); }
+    .preview-pill { border:1px solid #D9C6C4; color:var(--burgundy); background:#FBF6F2; border-radius:999px; padding:7px 10px; font-size:10px; letter-spacing:.08em; white-space:nowrap; }
+    .hero { margin:22px 0 18px; }
+    .hero h1 { margin:8px 0 8px; font:500 clamp(34px,8vw,48px)/1.04 Georgia,'Times New Roman',serif; letter-spacing:-.035em; color:var(--burgundy); }
+    .hero p { margin:0; color:var(--muted); line-height:1.55; font-size:14px; max-width:560px; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:22px 0 25px; }
+    .stat { border:1px solid var(--line); background:rgba(255,255,255,.55); border-radius:14px; padding:13px 11px; min-height:75px; }
+    .stat strong { display:block; font:500 25px/1 Georgia,serif; color:var(--burgundy); }
+    .stat span { display:block; margin-top:7px; color:var(--muted); font-size:11px; line-height:1.25; }
+    .section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:28px 0 12px; }
+    .section-heading h2 { margin:0; font:500 25px/1.1 Georgia,serif; color:var(--ink); }
+    .section-heading span { font-size:11px; color:var(--muted); }
+    .day-list { display:grid; gap:10px; }
+    .day-card { width:100%; display:grid; grid-template-columns:48px minmax(0,1fr) auto; align-items:center; gap:12px; padding:14px; border:1px solid var(--line); border-radius:16px; background:var(--paper); text-align:left; color:inherit; box-shadow:var(--shadow); transition:border-color .15s,transform .15s; }
+    .day-card:active { transform:scale(.99); }
+    .day-number { width:44px; height:44px; display:grid; place-items:center; border-radius:13px; background:var(--rose2); color:var(--burgundy); font:500 20px Georgia,serif; }
+    .day-card.done .day-number { background:var(--green-bg); color:var(--green); }
+    .day-title { font-weight:700; font-size:14px; line-height:1.3; }
+    .day-subtitle { margin-top:4px; color:var(--muted); font-size:11px; line-height:1.35; }
+    .day-meta { margin-top:7px; display:flex; align-items:center; gap:8px; color:var(--muted); font-size:10px; }
+    .mini-track { width:76px; height:4px; overflow:hidden; background:#EEE7E0; border-radius:99px; }
+    .mini-track i { display:block; height:100%; background:var(--burgundy); border-radius:99px; }
+    .day-arrow { color:#A59A91; font-size:22px; padding:0 2px; }
+    .footnote { margin:18px 2px 0; color:var(--muted); font-size:11px; line-height:1.5; }
+    .back-button { display:inline-flex; align-items:center; gap:7px; border:0; background:transparent; color:var(--burgundy); padding:7px 0; font-size:13px; font-weight:700; }
+    .lesson-head { margin:15px 0 20px; }
+    .lesson-kicker { color:var(--burgundy); font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    .lesson-head h1 { margin:8px 0 8px; color:var(--burgundy); font:500 clamp(34px,8vw,44px)/1.04 Georgia,serif; letter-spacing:-.03em; }
+    .lesson-head p { margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
+    .lesson-progress { margin:17px 0 20px; border:1px solid var(--line); background:rgba(255,255,255,.55); border-radius:13px; padding:12px 14px; }
+    .progress-top { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:11px; color:var(--muted); }
+    .progress-top strong { color:var(--burgundy); font-size:12px; }
+    .track { height:6px; margin-top:9px; border-radius:99px; background:#EAE1D8; overflow:hidden; }
+    .track i { display:block; height:100%; background:var(--burgundy); border-radius:99px; transition:width .25s; }
+    .content-panel { background:var(--paper); border:1px solid var(--line); border-radius:17px; padding:18px 16px; box-shadow:var(--shadow); margin:13px 0; }
+    .content-panel h2,.content-panel h3 { color:var(--burgundy); font-family:Georgia,'Times New Roman',serif; font-weight:500; line-height:1.2; }
+    .content-panel h2 { font-size:25px; margin:0 0 13px; }
+    .content-panel h3 { font-size:21px; margin:22px 0 9px; }
+    .content-panel p { margin:0 0 12px; font-size:14px; line-height:1.65; }
+    .content-panel p:last-child { margin-bottom:0; }
+    .content-panel ul { margin:8px 0 13px; padding-left:21px; }
+    .content-panel li { margin:7px 0; font-size:14px; line-height:1.5; }
+    .content-panel strong { color:var(--ink); }
+    .content-panel table { width:100%; border-collapse:collapse; margin:12px 0 16px; font-size:12px; }
+    .content-panel th { text-align:left; color:var(--burgundy); background:var(--rose2); font-weight:700; }
+    .content-panel th,.content-panel td { padding:9px 8px; border:1px solid var(--line); vertical-align:top; }
+    .lesson-image { display:block; width:100%; height:auto; border-radius:12px; margin:13px auto 18px; border:1px solid rgba(122,30,44,.08); }
+    .exercise-card { background:var(--paper); border:1px solid var(--line); border-radius:17px; padding:17px 15px; margin:13px 0; box-shadow:var(--shadow); }
+    .exercise-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:6px; }
+    .exercise-index { color:var(--burgundy); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .exercise-status { padding:5px 8px; background:#F4EEE8; color:var(--muted); border-radius:99px; font-size:10px; white-space:nowrap; }
+    .exercise-status.done { background:var(--green-bg); color:var(--green); }
+    .exercise-card h2 { margin:5px 0 8px; font:500 23px/1.15 Georgia,serif; color:var(--burgundy); }
+    .instruction { margin:0 0 14px; color:var(--muted); font-size:12px; line-height:1.5; }
+    .passage { border-left:3px solid #D8B8B8; background:#FBF7F2; margin:13px 0 17px; padding:12px 13px; border-radius:0 10px 10px 0; font-size:13px; line-height:1.7; white-space:normal; }
+    .passage p { margin:0 0 9px; }
+    .passage p:last-child { margin-bottom:0; }
+    .question { padding:13px 0; border-top:1px solid #F0EAE4; }
+    .question:first-child { border-top:0; padding-top:2px; }
+    .question-prompt { margin:0 0 10px; font-size:14px; line-height:1.5; font-weight:700; }
+    .option-list { display:grid; gap:7px; }
+    .option { display:flex; gap:9px; align-items:flex-start; border:1px solid #E8E0D9; border-radius:11px; padding:10px 11px; background:#FFFEFC; font-size:13px; line-height:1.4; cursor:pointer; }
+    .option:has(input:checked) { border-color:#B47B82; background:#FCF4F3; }
+    .option input { flex:0 0 auto; margin:2px 0 0; accent-color:var(--burgundy); }
+    .answer-select,.answer-input { display:block; width:100%; min-height:43px; border:1px solid #DCD1C8; background:white; border-radius:10px; padding:10px 11px; color:var(--ink); font-size:13px; outline:none; }
+    .answer-select:focus,.answer-input:focus { border-color:#A65C68; box-shadow:0 0 0 3px rgba(122,30,44,.08); }
+    .wordbank { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+    .wordbank span { padding:6px 9px; background:var(--rose2); color:var(--burgundy); border-radius:99px; font-size:11px; }
+    .submit-row { display:flex; align-items:center; gap:10px; margin-top:15px; }
+    .primary { border:0; background:var(--burgundy); color:white; border-radius:999px; padding:12px 18px; font-size:12px; font-weight:700; min-height:43px; }
+    .primary:disabled { opacity:.55; cursor:wait; }
+    .secondary { border:1px solid #D9C7C4; background:transparent; color:var(--burgundy); border-radius:999px; padding:10px 15px; font-size:12px; font-weight:700; min-height:40px; }
+    .result-box { margin-top:13px; border-radius:12px; padding:12px; background:#F8F3ED; font-size:12px; line-height:1.5; }
+    .result-summary { margin-bottom:7px; font-weight:700; color:var(--burgundy); }
+    .answer-review { padding:9px 0; border-top:1px solid rgba(0,0,0,.06); }
+    .answer-review.good { color:var(--green); }
+    .answer-review.bad { color:var(--red); }
+    .answer-review strong { display:block; margin-bottom:3px; }
+    .result-detail { color:var(--ink); margin-top:3px; }
+    .final-check { border:1px dashed #D3B7B6; background:#FCF7F3; }
+    .warning-note { padding:10px 12px; border-radius:10px; background:#F5ECE7; color:#755C56; font-size:11px; line-height:1.5; margin:10px 0 13px; }
+    .summary-panel { margin-top:20px; }
+    .challenge { margin-top:13px; padding:16px; background:var(--rose2); border-radius:14px; border:1px solid #EAD9D7; }
+    .challenge strong { display:block; color:var(--burgundy); margin-bottom:6px; font:500 20px Georgia,serif; }
+    .resource-link { display:inline-flex; margin:7px 8px 0 0; color:var(--burgundy); font-size:12px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+    .loading,.error { padding:28px 16px; text-align:center; color:var(--muted); font-size:13px; line-height:1.5; }
+    .error { color:var(--red); }
+    .success-banner { border:1px solid #C9D9CF; background:var(--green-bg); color:var(--green); border-radius:13px; padding:12px 14px; font-size:12px; line-height:1.5; margin:13px 0; }
+    .bottom-back { margin:22px 0 0; }
+    @media (min-width:620px) {
+      .shell { padding-left:28px; padding-right:28px; }
+      .stats { max-width:560px; }
+      .content-panel,.exercise-card { padding:21px 22px; }
+      .day-card { padding:16px 18px; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="eyebrow">Private staging environment</div>
-    <h1>English Daily</h1>
-    <p id="message">Проверяем доступ через Telegram…</p>
-    <section class="status" id="authorized" hidden aria-live="polite">
-      <strong>Доступ разрешен</strong>
-      <span>Закрытая тестовая оболочка готова. Учебная программа и интерактивные уроки будут подключены на следующем этапе.</span>
-    </section>
-  </main>
-  <script>
-    (async function () {
-      const message = document.getElementById("message");
-      const authorized = document.getElementById("authorized");
-      const webApp = window.Telegram && window.Telegram.WebApp;
-      if (!webApp || !webApp.initData) {
-        message.textContent = "Откройте эту страницу внутри Telegram Mini App, чтобы подтвердить аккаунт.";
+  <div class="shell">
+    <header class="brandbar">
+      <div>
+        <div class="eyebrow">The Teachers · Self-study</div>
+        <div class="brand">English <span>Daily</span></div>
+      </div>
+      <div class="preview-pill">PRIVATE PREVIEW</div>
+    </header>
+    <main id="app"><div class="loading">Проверяем доступ через Telegram…</div></main>
+  </div>
+<script>
+(function () {
+  'use strict';
+  const root = document.getElementById('app');
+  const tg = window.Telegram && window.Telegram.WebApp;
+  let curriculum = null;
+  let currentLesson = null;
+  let activeDay = null;
+  let resultsByExercise = {};
+  let completedExercises = [];
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch];
+    });
+  }
+  function localDate() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  async function api(path, options) {
+    const opts = options || {};
+    const headers = Object.assign({}, opts.headers || {}, {
+      'Authorization': 'tma ' + tg.initData
+    });
+    if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+    const response = await fetch(path, Object.assign({}, opts, {headers, cache:'no-store'}));
+    let payload = {};
+    try { payload = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(payload.detail || 'Не удалось выполнить запрос');
+    return payload;
+  }
+  function setLoading(message) {
+    root.innerHTML = '<div class="loading">' + esc(message) + '</div>';
+  }
+  function renderDashboard() {
+    const p = curriculum.program;
+    const days = curriculum.lessons || [];
+    const completed = curriculum.completed_days || 0;
+    root.innerHTML =
+      '<section class="hero">' +
+        '<div class="eyebrow">Your 30-day English routine · A2</div>' +
+        '<h1>' + esc(p.title) + '</h1>' +
+        '<p>' + esc(p.subtitle) + '. ' + esc(p.description) + '</p>' +
+      '</section>' +
+      '<section class="stats">' +
+        '<div class="stat"><strong>' + completed + '/7</strong><span>уроков завершено</span></div>' +
+        '<div class="stat"><strong>' + (curriculum.streak || 0) + '</strong><span>дней подряд</span></div>' +
+        '<div class="stat"><strong>' + (curriculum.active_days || 0) + '</strong><span>активных дней</span></div>' +
+      '</section>' +
+      '<div class="section-heading"><h2>Back to Basics</h2><span>Дни 1–7 · Фундамент A2</span></div>' +
+      '<section class="day-list">' + days.map(function (day) {
+        const done = day.status === 'completed';
+        return '<button class="day-card ' + (done ? 'done' : '') + '" data-open-day="' + esc(day.id) + '" type="button">' +
+          '<span class="day-number">' + String(day.day).padStart(2,'0') + '</span>' +
+          '<span><span class="day-title">' + esc(day.title) + '</span>' +
+            '<span class="day-subtitle">' + esc(day.subtitle) + '</span>' +
+            '<span class="day-meta"><span>' + day.completed_exercises + '/' + day.exercise_count + ' заданий</span>' +
+              '<span class="mini-track"><i style="width:' + day.progress_percent + '%"></i></span>' +
+              '<span>' + (done ? 'Завершено' : day.status === 'started' ? 'В процессе' : day.duration || '15–20 мин') + '</span></span></span>' +
+          '<span class="day-arrow">›</span>' +
+        '</button>';
+      }).join('') + '</section>' +
+      '<p class="footnote">Закрытая тестовая версия. В этом режиме все семь дней доступны для проверки. Ваш прогресс сохраняется отдельно от Learning Space.</p>';
+    root.querySelectorAll('[data-open-day]').forEach(function (button) {
+      button.addEventListener('click', function () { openLesson(button.dataset.openDay); });
+    });
+  }
+  async function loadCurriculum() {
+    curriculum = await api('/api/english-daily/curriculum?local_date=' + encodeURIComponent(localDate()));
+  }
+  async function openLesson(dayId) {
+    setLoading('Открываем урок…');
+    try {
+      await api('/api/english-daily/lesson/' + encodeURIComponent(dayId) + '/start', {
+        method:'POST', body:JSON.stringify({activity_date:localDate()})
+      });
+      currentLesson = await api('/api/english-daily/lesson/' + encodeURIComponent(dayId));
+      activeDay = dayId;
+      completedExercises = currentLesson.progress.completed_exercises || [];
+      resultsByExercise = {};
+      renderLesson();
+    } catch (error) {
+      root.innerHTML = '<div class="error">' + esc(error.message) + '</div><button class="secondary" id="retry-dashboard">Вернуться к программе</button>';
+      document.getElementById('retry-dashboard').addEventListener('click', goDashboard);
+    }
+  }
+  function renderExercise(exercise, index) {
+    const done = completedExercises.includes(exercise.id);
+    const previousResult = resultsByExercise[exercise.id];
+    let body = '';
+    if (exercise.passage) {
+      const passage = String(exercise.passage);
+      const htmlPassage = /<img\s/i.test(passage) ? passage : '<p>' + esc(passage).replace(/\n/g,'<br>') + '</p>';
+      body += '<div class="passage">' + htmlPassage + '</div>';
+    }
+    if (exercise.wordBank && exercise.wordBank.length) {
+      body += '<div class="wordbank">' + exercise.wordBank.map(function (word) { return '<span>' + esc(word) + '</span>'; }).join('') + '</div>';
+    }
+    body += exercise.items.map(function (item, qIndex) {
+      let control = '';
+      if (exercise.type === 'choice') {
+        control = '<div class="option-list">' + item.options.map(function (option, optionIndex) {
+          return '<label class="option"><input type="radio" name="' + esc(exercise.id) + '-' + qIndex + '" value="' + optionIndex + '"><span>' + esc(option) + '</span></label>';
+        }).join('') + '</div>';
+      } else if (exercise.type === 'matching') {
+        control = '<select class="answer-select" data-answer-index="' + qIndex + '" data-matching="true"><option value="">Выберите соответствие</option>' +
+          exercise.options.map(function (option, optionIndex) {
+            return '<option value="' + optionIndex + '">' + esc(option) + '</option>';
+          }).join('') + '</select>';
+      } else if (exercise.type === 'fill' && Array.isArray(item.options)) {
+        control = '<select class="answer-select" data-answer-index="' + qIndex + '"><option value="">Выберите ответ</option>' +
+          item.options.map(function (option) { return '<option value="' + esc(option) + '">' + esc(option) + '</option>'; }).join('') +
+          '</select>';
+      } else {
+        control = '<input class="answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer-index="' + qIndex + '" placeholder="Введите ответ">';
+      }
+      return '<div class="question"><p class="question-prompt">' + (qIndex+1) + '. ' + esc(item.prompt) + '</p>' + control + '</div>';
+    }).join('');
+    const completedLabel = done ? '<span class="exercise-status done">Выполнено</span>' : '<span class="exercise-status">Практика</span>';
+    let feedback = '';
+    if (previousResult) feedback = renderFeedback(previousResult);
+    return '<section class="exercise-card" id="' + esc(exercise.id) + '">' +
+      '<div class="exercise-top"><span class="exercise-index">Упражнение ' + (index+1) + ' из ' + currentLesson.exercises.length + '</span>' + completedLabel + '</div>' +
+      '<h2>' + esc(exercise.title) + '</h2><p class="instruction">' + esc(exercise.instruction) + '</p>' +
+      body +
+      '<div class="submit-row"><button class="primary" data-submit-ex="' + esc(exercise.id) + '" type="button">Проверить ответы</button></div>' +
+      '<div id="result-' + esc(exercise.id) + '">' + feedback + '</div>' +
+    '</section>';
+  }
+  function renderFeedback(result) {
+    return '<div class="result-box"><div class="result-summary">Результат: ' + result.score + ' из ' + result.total + '</div>' +
+      result.results.map(function (r, index) {
+        return '<div class="answer-review ' + (r.correct ? 'good' : 'bad') + '"><strong>' + (index+1) + '. ' + (r.correct ? 'Верно' : 'Пока неверно') + '</strong>' +
+          (!r.correct ? '<div class="result-detail">Ваш ответ: ' + esc(r.given) + '<br>Правильный ответ: ' + esc(r.expected) + '</div>' : '') +
+          (r.explanation ? '<div class="result-detail">' + esc(r.explanation) + '</div>' : '') + '</div>';
+      }).join('') +
+      (result.completed ? '<div class="success-banner">Отлично! Упражнение выполнено. Прогресс сохранен.</div>' : '<div class="result-detail">Исправьте ошибки и попробуйте еще раз — прогресс засчитывается после правильного выполнения всех пунктов.</div>') +
+    '</div>';
+  }
+  function readAnswers(exercise) {
+    return exercise.items.map(function (_, index) {
+      if (exercise.type === 'choice') {
+        const selected = root.querySelector('input[name="' + exercise.id + '-' + index + '"]:checked');
+        return selected ? Number(selected.value) : null;
+      }
+      if (exercise.type === 'matching') {
+        const select = root.querySelector('#' + exercise.id + ' select[data-answer-index="' + index + '"]');
+        return select && select.value !== '' ? Number(select.value) : null;
+      }
+      const item = exercise.items[index];
+      const select = root.querySelector('#' + exercise.id + ' select[data-answer-index="' + index + '"]');
+      if (select) return select.value;
+      const input = root.querySelector('#' + exercise.id + ' input[data-answer-index="' + index + '"]');
+      return input ? input.value.trim() : '';
+    });
+  }
+  async function submitExercise(exerciseId, button) {
+    const exercise = currentLesson.exercises.find(function (item) { return item.id === exerciseId; });
+    if (!exercise) return;
+    const answers = readAnswers(exercise);
+    if (answers.some(function (value) { return value === null || String(value).trim() === ''; })) {
+      window.alert('Пожалуйста, ответьте на все пункты.');
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Проверяем…';
+    try {
+      const result = await api('/api/english-daily/submit', {
+        method:'POST',
+        body:JSON.stringify({lesson_id:activeDay, exercise_id:exerciseId, answers:answers, activity_date:localDate()})
+      });
+      resultsByExercise[exerciseId] = result;
+      if (result.completed && !completedExercises.includes(exerciseId)) completedExercises.push(exerciseId);
+      currentLesson.progress.completed_exercises = completedExercises;
+      currentLesson.progress.status = result.lesson_completed ? 'completed' : 'started';
+      const target = document.getElementById('result-' + exerciseId);
+      if (target) target.innerHTML = renderFeedback(result);
+      const badge = document.querySelector('#' + exerciseId + ' .exercise-status');
+      if (badge && result.completed) {
+        badge.classList.add('done');
+        badge.textContent = 'Выполнено';
+      }
+      updateLessonProgress();
+      if (result.lesson_completed) {
+        const note = document.getElementById('lesson-complete-banner');
+        if (note) note.hidden = false;
+      }
+      await loadCurriculum();
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(result.completed ? 'success' : 'warning');
+    } catch (error) {
+      window.alert(error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Проверить ответы';
+    }
+  }
+  async function submitWeeklyCheck(button) {
+    const check = currentLesson.finalCheck;
+    const selected = root.querySelector('input[name="weekly-check-0"]:checked');
+    if (!selected) { window.alert('Выберите ответ.'); return; }
+    button.disabled = true;
+    button.textContent = 'Проверяем…';
+    try {
+      const result = await api('/api/english-daily/submit', {
+        method:'POST',
+        body:JSON.stringify({lesson_id:activeDay, exercise_id:'weekly-check', answers:[Number(selected.value)], activity_date:localDate()})
+      });
+      const target = document.getElementById('result-weekly-check');
+      if (target) target.innerHTML = renderFeedback(result);
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(result.completed ? 'success' : 'warning');
+    } catch (error) { window.alert(error.message); }
+    finally { button.disabled = false; button.textContent = 'Проверить вопрос'; }
+  }
+  function updateLessonProgress() {
+    const total = currentLesson.exercises.length;
+    const count = completedExercises.length;
+    const percent = total ? Math.round(count/total*100) : 0;
+    const label = document.getElementById('lesson-progress-label');
+    const fill = document.getElementById('lesson-progress-fill');
+    if (label) label.textContent = count + ' из ' + total + ' заданий выполнено';
+    if (fill) fill.style.width = percent + '%';
+  }
+  function renderFinalCheck(check) {
+    if (!check) return '';
+    const item = check.items[0];
+    return '<section class="exercise-card final-check"><div class="exercise-top"><span class="exercise-index">Финальная проверка недели</span><span class="exercise-status">Диагностика</span></div>' +
+      '<h2>' + esc(check.title) + '</h2><p class="instruction">' + esc(check.instruction) + '</p>' +
+      '<div class="warning-note">' + esc(check.note) + '</div>' +
+      '<p class="question-prompt">' + esc(item.prompt) + '</p><div class="option-list">' +
+      item.options.map(function (option, optionIndex) {
+        return '<label class="option"><input type="radio" name="weekly-check-0" value="' + optionIndex + '"><span>' + esc(option) + '</span></label>';
+      }).join('') + '</div>' +
+      '<div class="submit-row"><button class="primary" id="weekly-check-submit" type="button">Проверить вопрос</button></div>' +
+      '<div id="result-weekly-check"></div></section>';
+  }
+  function renderLesson() {
+    const lesson = currentLesson;
+    const completedCount = completedExercises.length;
+    const total = lesson.exercises.length;
+    const percent = total ? Math.round(completedCount/total*100) : 0;
+    root.innerHTML =
+      '<button class="back-button" id="back-to-days" type="button">← Все уроки</button>' +
+      '<header class="lesson-head"><div class="lesson-kicker">Back to Basics · День ' + lesson.day + ' из 7</div><h1>' + esc(lesson.title) + '</h1><p>' + esc(lesson.subtitle) + ' · ' + esc(lesson.duration || '') + '</p></header>' +
+      '<section class="lesson-progress"><div class="progress-top"><strong id="lesson-progress-label">' + completedCount + ' из ' + total + ' заданий выполнено</strong><span>' + percent + '%</span></div><div class="track"><i id="lesson-progress-fill" style="width:' + percent + '%"></i></div></section>' +
+      '<div id="lesson-complete-banner" class="success-banner" ' + (lesson.progress.status === 'completed' ? '' : 'hidden') + '>Урок завершен. Отличная работа — ваш прогресс сохранен.</div>' +
+      '<section class="content-panel lesson-copy">' + lesson.introHtml + '</section>' +
+      lesson.exercises.map(renderExercise).join('') +
+      (lesson.finalCheck ? renderFinalCheck(lesson.finalCheck) : '') +
+      '<section class="content-panel summary-panel">' + (lesson.summaryHtml || '') +
+        '<div class="challenge"><strong>Your daily challenge</strong><div>' + esc(lesson.challenge || '') + '</div></div>' +
+        (lesson.resources && lesson.resources.length ? '<div class="resource-links">' + lesson.resources.map(function (item) {
+          return '<a class="resource-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.label) + ' ↗</a>';
+        }).join('') + '</div>' : '') +
+      '</section>' +
+      '<div class="bottom-back"><button class="secondary" id="back-to-days-bottom" type="button">Вернуться к списку уроков</button></div>';
+    document.getElementById('back-to-days').addEventListener('click', goDashboard);
+    document.getElementById('back-to-days-bottom').addEventListener('click', goDashboard);
+    root.querySelectorAll('.lesson-image').forEach(function (img) {
+      img.addEventListener('error', function () { img.hidden = true; }, {once:true});
+    });
+    root.querySelectorAll('[data-submit-ex]').forEach(function (button) {
+      button.addEventListener('click', function () { submitExercise(button.dataset.submitEx, button); });
+    });
+    root.querySelectorAll('.exercise-card select[data-answer-index]').forEach(function (select) {
+      if (!select.closest('.exercise-card').querySelector('[data-matching]')) return;
+      select.addEventListener('change', function () {
+        const card = select.closest('.exercise-card');
+        const selects = Array.from(card.querySelectorAll('select[data-answer-index]'));
+        const chosen = new Set(selects.map(function (item) { return item.value; }).filter(Boolean));
+        selects.forEach(function (item) {
+          Array.from(item.options).forEach(function (option) {
+            option.disabled = option.value !== '' && chosen.has(option.value) && item.value !== option.value;
+          });
+        });
+      });
+    });
+    const checkButton = document.getElementById('weekly-check-submit');
+    if (checkButton) checkButton.addEventListener('click', function () { submitWeeklyCheck(checkButton); });
+  }
+  async function goDashboard() {
+    setLoading('Обновляем прогресс…');
+    try { await loadCurriculum(); renderDashboard(); }
+    catch (error) { root.innerHTML = '<div class="error">' + esc(error.message) + '</div>'; }
+  }
+  async function init() {
+    if (!tg || !tg.initData) {
+      root.innerHTML = '<div class="error">Откройте English Daily из Telegram, чтобы подтвердить доступ.</div>';
+      return;
+    }
+    tg.ready();
+    tg.expand();
+    try {
+      const access = await api('/api/english-daily/access');
+      if (!access.enabled) {
+        root.innerHTML = '<div class="error">У этого Telegram-аккаунта нет доступа к закрытой тестовой версии.</div>';
         return;
       }
-      webApp.ready();
-      webApp.expand();
-      try {
-        const response = await fetch("/api/english-daily/access", {
-          headers: { "Authorization": "tma " + webApp.initData },
-          cache: "no-store"
-        });
-        if (!response.ok) {
-          message.textContent = response.status === 401
-            ? "Не удалось подтвердить сессию Telegram. Закройте и снова откройте Mini App."
-            : "Доступ запрещен.";
-          return;
-        }
-        const result = await response.json();
-        if (!result.enabled) {
-          message.textContent = "У этого Telegram-аккаунта нет доступа к закрытому preview.";
-          return;
-        }
-        message.textContent = "Сессия Telegram подтверждена.";
-        authorized.hidden = false;
-      } catch (_) {
-        message.textContent = "Не удалось проверить доступ. Попробуйте открыть страницу еще раз.";
-      }
-    })();
-  </script>
+      await loadCurriculum();
+      renderDashboard();
+    } catch (error) {
+      root.innerHTML = '<div class="error">' + esc(error.message) + '</div>';
+    }
+  }
+  init();
+})();
+</script>
 </body>
 </html>

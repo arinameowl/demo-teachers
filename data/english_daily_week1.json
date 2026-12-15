@@ -476,7 +476,7 @@
           ]
         },
         {
-          "id": "ex-4",
+          "id": "ex-3",
           "title": "A Day in Emma's Life",
           "instruction": "Read about Emma's daily routine and choose True or False.",
           "type": "choice",
@@ -716,7 +716,7 @@
         {
           "id": "ex-3",
           "title": "Complete the Sentences",
-          "instruction": "Complete the sentences with the correct form of the verbs in brackets.",
+          "instruction": "Complete the sentences with the correct form of the verbs in brackets. Для вопросов с двумя пропусками вводите обе формы через знак /, например: Is / reading.",
           "type": "fill",
           "items": [
             {

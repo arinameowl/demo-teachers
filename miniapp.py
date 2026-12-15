@@ -66,14 +66,14 @@ class AppEvent(BaseModel):
 
 
 class EnglishDailyStart(BaseModel):
-    activity_date: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+    activity_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
 
 
 class EnglishDailyExerciseSubmission(BaseModel):
     lesson_id: str = Field(pattern=r"^day-0[1-7]$")
     exercise_id: str = Field(pattern=r"^(ex-[1-5]|weekly-check)$")
     answers: list = Field(default_factory=list, max_length=100)
-    activity_date: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+    activity_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
 
 
 def validate_init_data(init_data: str, max_age: int = 86400) -> dict:
@@ -162,8 +162,8 @@ def _english_daily_public_check(check: dict | None) -> dict | None:
 def _english_daily_normalize_answer(value: object) -> str:
     text_value = str(value or "").strip().casefold().replace("’", "'")
     text_value = text_value.replace("/", " ")
-    text_value = re.sub(r"[^\\w\\s']", " ", text_value, flags=re.UNICODE)
-    return re.sub(r"\\s+", " ", text_value).strip()
+    text_value = re.sub(r"[^\w\s']", " ", text_value, flags=re.UNICODE)
+    return re.sub(r"\s+", " ", text_value).strip()
 
 
 def _english_daily_parse_date(value: str) -> str:
@@ -436,7 +436,7 @@ async def english_daily_submit(
 @app.get("/english-daily-assets/{asset_name}")
 async def english_daily_asset(asset_name: str):
     """Serve the optimized lesson images; the actual course content stays behind owner auth."""
-    if not re.fullmatch(r"[a-z0-9-]+\\.webp", asset_name):
+    if not re.fullmatch(r"[a-z0-9-]+\.webp", asset_name):
         raise HTTPException(status_code=404, detail="Image not found")
     path = APP_DIR / "assets" / "english-daily" / asset_name
     if not path.is_file():

@@ -11,10 +11,11 @@ from pathlib import Path
 from functools import lru_cache
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import parse_qsl
+from zipfile import BadZipFile, ZipFile
 
 import aiosqlite
 from fastapi import FastAPI, Header, HTTPException, Depends
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
 from spanish_lead_content import load_spanish_lead, load_spanish_media, load_spanish_level_units, spanish_unit_questions, questions_for, strip_answers
@@ -438,10 +439,28 @@ async def english_daily_asset(asset_name: str):
     """Serve the optimized lesson images; the actual course content stays behind owner auth."""
     if not re.fullmatch(r"[a-z0-9-]+\.webp", asset_name):
         raise HTTPException(status_code=404, detail="Image not found")
-    path = APP_DIR / "assets" / "english-daily" / asset_name
-    if not path.is_file():
-        raise HTTPException(status_code=404, detail="Image not found")
-    return FileResponse(path, media_type="image/webp", headers={"Cache-Control": "public, max-age=86400"})
+    for archive_name in (
+        "english_daily_assets_01.zip",
+        "english_daily_assets_02.zip",
+        "english_daily_assets_03.zip",
+        "english_daily_assets_04.zip",
+        "english_daily_assets_05.zip",
+        "english_daily_assets_06.zip",
+    ):
+        archive_path = BASE_DIR / "data" / archive_name
+        if not archive_path.is_file():
+            continue
+        try:
+            with ZipFile(archive_path) as archive:
+                if asset_name in archive.namelist():
+                    return Response(
+                        content=archive.read(asset_name),
+                        media_type="image/webp",
+                        headers={"Cache-Control": "public, max-age=86400"},
+                    )
+        except (BadZipFile, OSError):
+            log.exception("English Daily image archive could not be read: %s", archive_name)
+    raise HTTPException(status_code=404, detail="Image not found")
 
 
 

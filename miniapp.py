@@ -11,6 +11,7 @@ from pathlib import Path
 from functools import lru_cache
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import parse_qsl
+from zipfile import BadZipFile, ZipFile
 
 import aiosqlite
 from fastapi import FastAPI, Header, HTTPException, Depends
@@ -435,14 +436,22 @@ async def english_daily_submit(
 
 @app.get("/english-daily-assets/{asset_name}")
 async def english_daily_asset(asset_name: str):
-    """Serve the optimized lesson images without exposing private lesson answers."""
+    """Serve the optimized lesson artwork from the bundled WebP archive."""
     if not re.fullmatch(r"[a-z0-9-]+\.webp", asset_name):
         raise HTTPException(status_code=404, detail="Image not found")
-    path = BASE_DIR / "data" / "english_daily_assets" / asset_name
-    if not path.is_file():
+    archive_path = BASE_DIR / "data" / "english_daily_assets.zip"
+    if not archive_path.is_file():
         raise HTTPException(status_code=404, detail="Image not found")
-    return FileResponse(
-        path,
+    try:
+        with ZipFile(archive_path) as archive:
+            image_bytes = archive.read(asset_name)
+    except KeyError:
+        raise HTTPException(status_code=404, detail="Image not found")
+    except (BadZipFile, OSError):
+        log.exception("English Daily image bundle could not be read")
+        raise HTTPException(status_code=503, detail="Иллюстрации временно недоступны")
+    return Response(
+        content=image_bytes,
         media_type="image/webp",
         headers={"Cache-Control": "public, max-age=86400"},
     )

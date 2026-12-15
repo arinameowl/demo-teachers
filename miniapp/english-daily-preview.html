@@ -389,6 +389,9 @@
       '<div class="bottom-back"><button class="secondary" id="back-to-days-bottom" type="button">Вернуться к списку уроков</button></div>';
     document.getElementById('back-to-days').addEventListener('click', goDashboard);
     document.getElementById('back-to-days-bottom').addEventListener('click', goDashboard);
+    root.querySelectorAll('.lesson-image').forEach(function (img) {
+      img.addEventListener('error', function () { img.hidden = true; }, {once:true});
+    });
     root.querySelectorAll('[data-submit-ex]').forEach(function (button) {
       button.addEventListener('click', function () { submitExercise(button.dataset.submitEx, button); });
     });

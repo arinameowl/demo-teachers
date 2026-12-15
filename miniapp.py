@@ -8,6 +8,8 @@ import logging
 import re
 import time
 from pathlib import Path
+from functools import lru_cache
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import parse_qsl
 
 import aiosqlite
@@ -63,6 +65,17 @@ class AppEvent(BaseModel):
     event_data: str = Field(default="", max_length=120)
 
 
+class EnglishDailyStart(BaseModel):
+    activity_date: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+
+
+class EnglishDailyExerciseSubmission(BaseModel):
+    lesson_id: str = Field(pattern=r"^day-0[1-7]$")
+    exercise_id: str = Field(pattern=r"^(ex-[1-5]|weekly-check)$")
+    answers: list = Field(default_factory=list, max_length=100)
+    activity_date: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+
+
 def validate_init_data(init_data: str, max_age: int = 86400) -> dict:
     """Validate Telegram WebApp initData using the bot token (Telegram spec)."""
     if not init_data or not config.BOT_TOKEN or config.BOT_TOKEN == "ВАШ_ТОКЕН_ЛИД_БОТА":
@@ -111,6 +124,324 @@ def require_english_daily_admin(user: dict = Depends(authorized_user)) -> dict:
 async def english_daily_access(user: dict = Depends(authorized_user)):
     """Tell the frontend whether this Telegram account can see the private preview."""
     return {"enabled": user["id"] in config.ENGLISH_DAILY_ADMIN_IDS}
+
+
+@lru_cache(maxsize=1)
+def _load_english_daily_content() -> dict:
+    path = BASE_DIR / "data" / "english_daily_week1.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        log.exception("English Daily lesson bank could not be loaded")
+        raise HTTPException(status_code=503, detail="Программа English Daily пока недоступна")
+    if not isinstance(data.get("lessons"), list) or len(data["lessons"]) != 7:
+        raise HTTPException(status_code=503, detail="Программа English Daily не прошла проверку структуры")
+    return data
+
+
+def _english_daily_public_exercise(exercise: dict) -> dict:
+    safe = {key: value for key, value in exercise.items() if key != "items"}
+    safe["items"] = [
+        {key: value for key, value in item.items() if key not in {"answer", "accepted", "explanation"}}
+        for item in exercise.get("items", [])
+    ]
+    return safe
+
+
+def _english_daily_public_check(check: dict | None) -> dict | None:
+    if not check:
+        return None
+    safe = {key: value for key, value in check.items() if key != "items"}
+    safe["items"] = [
+        {key: value for key, value in item.items() if key not in {"answer", "accepted", "explanation"}}
+        for item in check.get("items", [])
+    ]
+    return safe
+
+
+def _english_daily_normalize_answer(value: object) -> str:
+    text_value = str(value or "").strip().casefold().replace("’", "'")
+    text_value = text_value.replace("/", " ")
+    text_value = re.sub(r"[^\\w\\s']", " ", text_value, flags=re.UNICODE)
+    return re.sub(r"\\s+", " ", text_value).strip()
+
+
+def _english_daily_parse_date(value: str) -> str:
+    try:
+        parsed = date.fromisoformat(value)
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=422, detail="Некорректная дата активности")
+    today = datetime.now(timezone.utc).date()
+    if parsed < today - timedelta(days=2) or parsed > today + timedelta(days=1):
+        raise HTTPException(status_code=422, detail="Дата активности вне допустимого диапазона")
+    return parsed.isoformat()
+
+
+@app.get("/api/english-daily/curriculum")
+async def english_daily_curriculum(
+    local_date: str,
+    user: dict = Depends(require_english_daily_admin),
+):
+    """Return the seven-day private curriculum and its separate progress record."""
+    today = _english_daily_parse_date(local_date)
+    now = datetime.now(timezone.utc).isoformat()
+    data = _load_english_daily_content()
+    async with aiosqlite.connect(config.DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        await conn.execute(
+            "INSERT OR IGNORE INTO english_daily_enrollments (user_id, enrolled_at, updated_at) VALUES (?, ?, ?)",
+            (user["id"], now, now),
+        )
+        await conn.execute(
+            "UPDATE english_daily_enrollments SET updated_at = ? WHERE user_id = ?",
+            (now, user["id"]),
+        )
+        cur = await conn.execute(
+            "SELECT * FROM english_daily_lesson_progress WHERE user_id = ?",
+            (user["id"],),
+        )
+        progress_rows = {row["lesson_id"]: dict(row) for row in await cur.fetchall()}
+        cur = await conn.execute(
+            "SELECT activity_date FROM english_daily_activity WHERE user_id = ? ORDER BY activity_date DESC LIMIT 60",
+            (user["id"],),
+        )
+        activity_dates = [row["activity_date"] for row in await cur.fetchall()]
+        await conn.commit()
+
+    date_set = set(activity_dates)
+    streak = 0
+    cursor = date.fromisoformat(today)
+    if cursor.isoformat() not in date_set:
+        cursor -= timedelta(days=1)
+    while cursor.isoformat() in date_set:
+        streak += 1
+        cursor -= timedelta(days=1)
+
+    lessons = []
+    completed_days = 0
+    current_day = 7
+    for lesson in data["lessons"]:
+        row = progress_rows.get(lesson["id"], {})
+        completed = json.loads(row.get("completed_exercises") or "[]")
+        exercise_count = len(lesson.get("exercises", []))
+        status = row.get("status", "not_started")
+        if status == "completed":
+            completed_days += 1
+        elif current_day == 7:
+            current_day = lesson["day"]
+        lessons.append({
+            "id": lesson["id"],
+            "day": lesson["day"],
+            "title": lesson["title"],
+            "subtitle": lesson["subtitle"],
+            "duration": lesson.get("duration", ""),
+            "status": status,
+            "completed_exercises": len(completed),
+            "exercise_count": exercise_count,
+            "progress_percent": round(len(completed) / exercise_count * 100) if exercise_count else 0,
+        })
+    return {
+        "program": data["program"],
+        "lessons": lessons,
+        "completed_days": completed_days,
+        "current_day": 8 if completed_days == 7 else current_day,
+        "streak": streak,
+        "active_days": len(date_set),
+    }
+
+
+@app.get("/api/english-daily/lesson/{lesson_id}")
+async def english_daily_lesson(
+    lesson_id: str,
+    user: dict = Depends(require_english_daily_admin),
+):
+    data = _load_english_daily_content()
+    lesson = next((item for item in data["lessons"] if item["id"] == lesson_id), None)
+    if lesson is None:
+        raise HTTPException(status_code=404, detail="Урок не найден")
+    safe_lesson = {key: value for key, value in lesson.items() if key not in {"exercises", "finalCheck"}}
+    safe_lesson["exercises"] = [_english_daily_public_exercise(item) for item in lesson.get("exercises", [])]
+    safe_lesson["finalCheck"] = _english_daily_public_check(lesson.get("finalCheck"))
+    async with aiosqlite.connect(config.DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "SELECT status, completed_exercises FROM english_daily_lesson_progress WHERE user_id = ? AND lesson_id = ?",
+            (user["id"], lesson_id),
+        )
+        row = await cur.fetchone()
+    safe_lesson["progress"] = {
+        "status": row["status"] if row else "not_started",
+        "completed_exercises": json.loads(row["completed_exercises"] or "[]") if row else [],
+    }
+    return safe_lesson
+
+
+@app.post("/api/english-daily/lesson/{lesson_id}/start")
+async def english_daily_start_lesson(
+    lesson_id: str,
+    payload: EnglishDailyStart,
+    user: dict = Depends(require_english_daily_admin),
+):
+    activity_date = _english_daily_parse_date(payload.activity_date)
+    data = _load_english_daily_content()
+    lesson = next((item for item in data["lessons"] if item["id"] == lesson_id), None)
+    if lesson is None:
+        raise HTTPException(status_code=404, detail="Урок не найден")
+    now = datetime.now(timezone.utc).isoformat()
+    async with aiosqlite.connect(config.DB_PATH) as conn:
+        await conn.execute(
+            "INSERT OR IGNORE INTO english_daily_enrollments (user_id, enrolled_at, updated_at) VALUES (?, ?, ?)",
+            (user["id"], now, now),
+        )
+        await conn.execute(
+            "INSERT INTO english_daily_lesson_progress (user_id, lesson_id, status, started_at, updated_at) "
+            "VALUES (?, ?, 'started', ?, ?) "
+            "ON CONFLICT(user_id, lesson_id) DO UPDATE SET "
+            "status=CASE WHEN english_daily_lesson_progress.status='completed' THEN 'completed' ELSE 'started' END, "
+            "started_at=COALESCE(english_daily_lesson_progress.started_at, excluded.started_at), updated_at=excluded.updated_at",
+            (user["id"], lesson_id, now, now),
+        )
+        await conn.execute(
+            "INSERT OR IGNORE INTO english_daily_activity (user_id, activity_date, created_at) VALUES (?, ?, ?)",
+            (user["id"], activity_date, now),
+        )
+        await conn.commit()
+    return {"ok": True}
+
+
+@app.post("/api/english-daily/submit")
+async def english_daily_submit(
+    payload: EnglishDailyExerciseSubmission,
+    user: dict = Depends(require_english_daily_admin),
+):
+    activity_date = _english_daily_parse_date(payload.activity_date)
+    data = _load_english_daily_content()
+    lesson = next((item for item in data["lessons"] if item["id"] == payload.lesson_id), None)
+    if lesson is None:
+        raise HTTPException(status_code=404, detail="Урок не найден")
+
+    is_weekly_check = payload.exercise_id == "weekly-check"
+    if is_weekly_check:
+        if lesson["id"] != "day-07" or not lesson.get("finalCheck"):
+            raise HTTPException(status_code=404, detail="Мини-тест не найден")
+        exercise = lesson["finalCheck"]
+    else:
+        exercise = next((item for item in lesson.get("exercises", []) if item["id"] == payload.exercise_id), None)
+        if exercise is None:
+            raise HTTPException(status_code=404, detail="Упражнение не найдено")
+
+    items = exercise.get("items", [])
+    if len(payload.answers) != len(items):
+        raise HTTPException(status_code=422, detail="Ответьте на все задания")
+    if not items:
+        raise HTTPException(status_code=422, detail="В этом упражнении пока нет заданий")
+
+    results = []
+    score = 0
+    for index, (item, given) in enumerate(zip(items, payload.answers)):
+        expected = item.get("answer")
+        explanation = item.get("explanation", "")
+        if exercise["type"] in {"choice", "matching"}:
+            ok = isinstance(given, int) and not isinstance(given, bool) and given == expected
+            options = item.get("options") if exercise["type"] == "choice" else exercise.get("options", [])
+            expected_display = options[expected] if isinstance(expected, int) and 0 <= expected < len(options) else ""
+            given_display = options[given] if isinstance(given, int) and 0 <= given < len(options) else ""
+        elif exercise["type"] == "fill":
+            accepted = item.get("accepted", [expected])
+            normalized = _english_daily_normalize_answer(given)
+            ok = isinstance(given, str) and normalized in {
+                _english_daily_normalize_answer(value) for value in accepted
+            }
+            expected_display = expected
+            given_display = str(given or "")
+        else:
+            raise HTTPException(status_code=500, detail="Неподдерживаемый тип упражнения")
+        score += int(ok)
+        results.append({
+            "index": index,
+            "correct": ok,
+            "expected": expected_display,
+            "given": given_display,
+            "explanation": explanation,
+        })
+
+    total = len(items)
+    all_correct = score == total
+    now = datetime.now(timezone.utc).isoformat()
+    async with aiosqlite.connect(config.DB_PATH) as conn:
+        await conn.execute(
+            "INSERT INTO english_daily_attempts (user_id, lesson_id, exercise_id, score, total, answers_json, attempted_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (user["id"], payload.lesson_id, payload.exercise_id, score, total, json.dumps(payload.answers, ensure_ascii=False), now),
+        )
+        await conn.execute(
+            "INSERT OR IGNORE INTO english_daily_enrollments (user_id, enrolled_at, updated_at) VALUES (?, ?, ?)",
+            (user["id"], now, now),
+        )
+        await conn.execute(
+            "INSERT OR IGNORE INTO english_daily_activity (user_id, activity_date, created_at) VALUES (?, ?, ?)",
+            (user["id"], activity_date, now),
+        )
+
+        lesson_completed = False
+        completed_exercises = []
+        if not is_weekly_check:
+            cur = await conn.execute(
+                "SELECT completed_exercises FROM english_daily_lesson_progress WHERE user_id = ? AND lesson_id = ?",
+                (user["id"], payload.lesson_id),
+            )
+            previous = await cur.fetchone()
+            if previous:
+                try:
+                    completed_exercises = json.loads(previous[0] or "[]")
+                except json.JSONDecodeError:
+                    completed_exercises = []
+            if all_correct and payload.exercise_id not in completed_exercises:
+                completed_exercises.append(payload.exercise_id)
+            exercise_count = len(lesson.get("exercises", []))
+            lesson_completed = len(completed_exercises) >= exercise_count
+            percent = round(score / total * 100) if total else 0
+            status = "completed" if lesson_completed else "started"
+            await conn.execute(
+                "INSERT INTO english_daily_lesson_progress "
+                "(user_id, lesson_id, status, completed_exercises, best_score, last_score, attempts, started_at, completed_at, updated_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?) "
+                "ON CONFLICT(user_id, lesson_id) DO UPDATE SET "
+                "status=CASE WHEN english_daily_lesson_progress.status='completed' THEN 'completed' ELSE excluded.status END, "
+                "completed_exercises=excluded.completed_exercises, "
+                "best_score=MAX(english_daily_lesson_progress.best_score, excluded.best_score), "
+                "last_score=excluded.last_score, attempts=english_daily_lesson_progress.attempts+1, "
+                "started_at=COALESCE(english_daily_lesson_progress.started_at, excluded.started_at), "
+                "completed_at=CASE WHEN english_daily_lesson_progress.status='completed' THEN english_daily_lesson_progress.completed_at "
+                "WHEN excluded.status='completed' THEN excluded.completed_at ELSE NULL END, "
+                "updated_at=excluded.updated_at",
+                (user["id"], payload.lesson_id, status, json.dumps(completed_exercises), percent, percent, now, now if lesson_completed else None, now),
+            )
+        await conn.execute(
+            "UPDATE english_daily_enrollments SET updated_at = ? WHERE user_id = ?",
+            (now, user["id"]),
+        )
+        await conn.commit()
+
+    return {
+        "score": score,
+        "total": total,
+        "completed": all_correct,
+        "lesson_completed": lesson_completed,
+        "results": results,
+        "completed_exercises": completed_exercises,
+    }
+
+
+@app.get("/english-daily-assets/{asset_name}")
+async def english_daily_asset(asset_name: str):
+    """Serve the optimized lesson images; the actual course content stays behind owner auth."""
+    if not re.fullmatch(r"[a-z0-9-]+\\.webp", asset_name):
+        raise HTTPException(status_code=404, detail="Image not found")
+    path = APP_DIR / "assets" / "english-daily" / asset_name
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Image not found")
+    return FileResponse(path, media_type="image/webp", headers={"Cache-Control": "public, max-age=86400"})
 
 
 
